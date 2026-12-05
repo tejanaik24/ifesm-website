@@ -1,0 +1,556 @@
+[
+  {
+    "file": "nita-1.webp",
+    "callouts": [
+      {
+        "label": "Search by name, mobile or ID",
+        "x%": 23.25,
+        "y%": 11.54,
+        "w%": 69.75,
+        "h%": 5.1
+      },
+      {
+        "label": "Worker, contractor and site details",
+        "x%": 23.25,
+        "y%": 25.44,
+        "w%": 69.75,
+        "h%": 9.47
+      }
+    ]
+  },
+  {
+    "file": "nita-2.webp",
+    "callouts": [
+      {
+        "label": "Certificate download and sharing",
+        "x%": 23.25,
+        "y%": 11.54,
+        "w%": 69.75,
+        "h%": 7.8
+      },
+      {
+        "label": "Validity and expiry",
+        "x%": 79.0,
+        "y%": 23.34,
+        "w%": 12.5,
+        "h%": 9.22
+      },
+      {
+        "label": "Public verification link",
+        "x%": 23.31,
+        "y%": 60.89,
+        "w%": 69.62,
+        "h%": 8.7
+      }
+    ]
+  },
+  {
+    "file": "nita-3.webp",
+    "callouts": [
+      {
+        "label": "Induction coverage by site",
+        "x%": 23.25,
+        "y%": 16.34,
+        "w%": 69.75,
+        "h%": 12.8
+      },
+      {
+        "label": "Certification and refresher counts",
+        "x%": 23.25,
+        "y%": 30.34,
+        "w%": 69.75,
+        "h%": 10.47
+      },
+      {
+        "label": "Daily training and pass trend",
+        "x%": 23.25,
+        "y%": 42.0,
+        "w%": 69.75,
+        "h%": 23.9
+      }
+    ]
+  },
+  {
+    "file": "mynifs-1.webp",
+    "callouts": [
+      {
+        "label": "Filter attendance by month and company",
+        "x%": 17.69,
+        "y%": 18.26,
+        "w%": 79.62,
+        "h%": 5.39
+      },
+      {
+        "label": "Monthly attendance and payable days",
+        "x%": 17.69,
+        "y%": 25.15,
+        "w%": 79.62,
+        "h%": 40.78
+      }
+    ]
+  },
+  {
+    "file": "mynifs-2.webp",
+    "callouts": [
+      {
+        "label": "Payroll run and review status",
+        "x%": 17.69,
+        "y%": 19.39,
+        "w%": 79.62,
+        "h%": 3.59
+      },
+      {
+        "label": "Pay components and net pay",
+        "x%": 17.69,
+        "y%": 34.74,
+        "w%": 79.62,
+        "h%": 40.35
+      },
+      {
+        "label": "HR review and send-back actions",
+        "x%": 17.69,
+        "y%": 76.68,
+        "w%": 79.62,
+        "h%": 12.28
+      }
+    ]
+  },
+  {
+    "file": "mynifs-3.webp",
+    "callouts": [
+      {
+        "label": "Employee search and status filters",
+        "x%": 17.69,
+        "y%": 24.27,
+        "w%": 79.62,
+        "h%": 5.39
+      },
+      {
+        "label": "Employee assignments and onboarding status",
+        "x%": 17.69,
+        "y%": 31.16,
+        "w%": 79.62,
+        "h%": 58.35
+      }
+    ]
+  },
+  {
+    "file": "vachas-1.webp",
+    "callouts": [
+      {
+        "label": "Student enquiry on WhatsApp",
+        "x%": 35.0,
+        "y%": 27.84,
+        "w%": 28.81,
+        "h%": 5.43
+      },
+      {
+        "label": "Vachas AI answers the enquiry",
+        "x%": 43.55,
+        "y%": 34.57,
+        "w%": 38.95,
+        "h%": 9.62
+      },
+      {
+        "label": "Staff can take over from AI",
+        "x%": 33.94,
+        "y%": 89.62,
+        "w%": 49.62,
+        "h%": 5.04
+      }
+    ]
+  },
+  {
+    "file": "vachas-2.webp",
+    "callouts": [
+      {
+        "label": "Admissions stages from enquiry to enrolment",
+        "x%": 16.44,
+        "y%": 13.64,
+        "w%": 82.12,
+        "h%": 68.0
+      },
+      {
+        "label": "Lead card with course and channel",
+        "x%": 17.19,
+        "y%": 20.71,
+        "w%": 18.38,
+        "h%": 11.56
+      }
+    ]
+  },
+  {
+    "file": "vachas-3.webp",
+    "callouts": [
+      {
+        "label": "Conversations that need attention",
+        "x%": 16.44,
+        "y%": 14.33,
+        "w%": 82.12,
+        "h%": 10.78
+      },
+      {
+        "label": "Enquiry and response performance",
+        "x%": 16.44,
+        "y%": 26.21,
+        "w%": 82.12,
+        "h%": 10.78
+      },
+      {
+        "label": "WhatsApp message trends",
+        "x%": 16.44,
+        "y%": 38.09,
+        "w%": 51.16,
+        "h%": 23.99
+      }
+    ]
+  },
+  {
+    "file": "vachas-1-mobile.webp",
+    "callouts": [
+      {
+        "label": "Student enquiry on WhatsApp",
+        "x%": 2.82,
+        "y%": 15.14,
+        "w%": 83.03,
+        "h%": 8.67
+      },
+      {
+        "label": "Vachas AI answers the enquiry",
+        "x%": 14.15,
+        "y%": 25.11,
+        "w%": 83.03,
+        "h%": 13.63
+      },
+      {
+        "label": "Staff can take over from AI",
+        "x%": 0.0,
+        "y%": 87.7,
+        "w%": 100.0,
+        "h%": 5.97
+      }
+    ]
+  },
+  {
+    "file": "mynifs-story-1.webp",
+    "callouts": [
+      {
+        "label": "Upload the attendance Excel file and see the import result",
+        "x%": 16.56,
+        "y%": 18.85,
+        "w%": 81.88,
+        "h%": 19.96
+      },
+      {
+        "label": "Review attendance and payable days by employee",
+        "x%": 16.56,
+        "y%": 40.41,
+        "w%": 81.88,
+        "h%": 41.65
+      }
+    ]
+  },
+  {
+    "file": "mynifs-story-2.webp",
+    "callouts": [
+      {
+        "label": "Payroll run and review status",
+        "x%": 17.69,
+        "y%": 19.39,
+        "w%": 79.62,
+        "h%": 2.4
+      },
+      {
+        "label": "Pay components and net pay",
+        "x%": 17.69,
+        "y%": 33.55,
+        "w%": 79.62,
+        "h%": 40.35
+      },
+      {
+        "label": "Approve or send back the payroll run",
+        "x%": 17.69,
+        "y%": 75.5,
+        "w%": 79.62,
+        "h%": 12.28
+      }
+    ]
+  },
+  {
+    "file": "mynifs-story-3.webp",
+    "callouts": [
+      {
+        "label": "Payroll run completed and payslips generated",
+        "x%": 16.56,
+        "y%": 18.85,
+        "w%": 81.88,
+        "h%": 8.39
+      },
+      {
+        "label": "Individual payslip with earnings and deductions",
+        "x%": 16.56,
+        "y%": 28.84,
+        "w%": 81.88,
+        "h%": 47.32
+      },
+      {
+        "label": "Net salary after deductions",
+        "x%": 17.69,
+        "y%": 68.7,
+        "w%": 79.62,
+        "h%": 5.67
+      }
+    ]
+  },
+  {
+    "file": "mynifs-story-4.webp",
+    "callouts": [
+      {
+        "label": "PF and ESI contribution totals",
+        "x%": 16.56,
+        "y%": 27.64,
+        "w%": 81.88,
+        "h%": 25.51
+      },
+      {
+        "label": "Download employee-level payroll figures",
+        "x%": 16.56,
+        "y%": 54.75,
+        "w%": 81.88,
+        "h%": 8.39
+      }
+    ]
+  },
+  {
+    "file": "nita-story-1.webp",
+    "callouts": [
+      {
+        "label": "Worker and site registration fields",
+        "x%": 23.25,
+        "y%": 11.54,
+        "w%": 39.57,
+        "h%": 48.69
+      },
+      {
+        "label": "Capture worker photo and masked ID",
+        "x%": 63.69,
+        "y%": 11.54,
+        "w%": 29.31,
+        "h%": 48.69
+      },
+      {
+        "label": "Register the worker at the gate",
+        "x%": 84.52,
+        "y%": 61.83,
+        "w%": 8.48,
+        "h%": 4.0
+      }
+    ]
+  },
+  {
+    "file": "nita-story-2.webp",
+    "callouts": [
+      {
+        "label": "Batch in progress and attendance completion",
+        "x%": 23.25,
+        "y%": 11.54,
+        "w%": 69.75,
+        "h%": 14.36
+      },
+      {
+        "label": "Mark each worker present or absent",
+        "x%": 23.25,
+        "y%": 27.5,
+        "w%": 69.75,
+        "h%": 52.07
+      },
+      {
+        "label": "End the training session",
+        "x%": 86.16,
+        "y%": 81.17,
+        "w%": 6.84,
+        "h%": 4.0
+      }
+    ]
+  },
+  {
+    "file": "nita-story-3.webp",
+    "callouts": [
+      {
+        "label": "Issued site safety certificate",
+        "x%": 23.25,
+        "y%": 11.54,
+        "w%": 41.86,
+        "h%": 35.37
+      },
+      {
+        "label": "Issue date and validity period",
+        "x%": 65.99,
+        "y%": 11.54,
+        "w%": 27.01,
+        "h%": 35.37
+      },
+      {
+        "label": "Scan the QR or copy the verification link",
+        "x%": 23.25,
+        "y%": 48.51,
+        "w%": 69.75,
+        "h%": 16.2
+      }
+    ]
+  },
+  {
+    "file": "nita-story-4.webp",
+    "callouts": [
+      {
+        "label": "Expired and upcoming refresher counts",
+        "x%": 23.25,
+        "y%": 11.54,
+        "w%": 69.75,
+        "h%": 10.2
+      },
+      {
+        "label": "Certificate expiry warnings by worker",
+        "x%": 23.25,
+        "y%": 23.34,
+        "w%": 69.75,
+        "h%": 53.05
+      }
+    ]
+  },
+  {
+    "file": "nita-story-5.webp",
+    "callouts": [
+      {
+        "label": "Filter audit data by company, site and date",
+        "x%": 23.25,
+        "y%": 11.54,
+        "w%": 69.75,
+        "h%": 14.83
+      },
+      {
+        "label": "Export audit records as Excel or PDF",
+        "x%": 23.25,
+        "y%": 27.97,
+        "w%": 69.75,
+        "h%": 38.05
+      }
+    ]
+  },
+  {
+    "file": "vachas-story-1.webp",
+    "callouts": [
+      {
+        "label": "Student sends an enquiry at 11 pm",
+        "x%": 38.62,
+        "y%": 33.68,
+        "w%": 20.47,
+        "h%": 7.32
+      },
+      {
+        "label": "Vachas AI replies instantly",
+        "x%": 40.9,
+        "y%": 42.5,
+        "w%": 20.47,
+        "h%": 11.51
+      }
+    ]
+  },
+  {
+    "file": "vachas-story-2.webp",
+    "callouts": [
+      {
+        "label": "Admissions stages from enquiry to enrolment",
+        "x%": 16.44,
+        "y%": 13.64,
+        "w%": 82.12,
+        "h%": 68.0
+      },
+      {
+        "label": "New lead created from the WhatsApp enquiry",
+        "x%": 17.19,
+        "y%": 20.71,
+        "w%": 18.38,
+        "h%": 17.84
+      },
+      {
+        "label": "Admissions and weekend-batch tags",
+        "x%": 18.19,
+        "y%": 30.71,
+        "w%": 16.38,
+        "h%": 2.34
+      }
+    ]
+  },
+  {
+    "file": "vachas-story-3.webp",
+    "callouts": [
+      {
+        "label": "Admissions staff replies directly",
+        "x%": 43.55,
+        "y%": 67.4,
+        "w%": 38.95,
+        "h%": 9.62
+      },
+      {
+        "label": "AI is paused after staff takes over",
+        "x%": 33.94,
+        "y%": 89.62,
+        "w%": 49.62,
+        "h%": 5.04
+      },
+      {
+        "label": "Conversation assigned to the staff member",
+        "x%": 84.56,
+        "y%": 26.81,
+        "w%": 14.5,
+        "h%": 2.03
+      }
+    ]
+  },
+  {
+    "file": "vachas-story-4.webp",
+    "callouts": [
+      {
+        "label": "Conversations that need attention",
+        "x%": 16.44,
+        "y%": 14.33,
+        "w%": 82.12,
+        "h%": 10.78
+      },
+      {
+        "label": "Weekly enquiry and response counts",
+        "x%": 16.44,
+        "y%": 26.21,
+        "w%": 82.12,
+        "h%": 10.78
+      },
+      {
+        "label": "WhatsApp message trends",
+        "x%": 16.44,
+        "y%": 38.09,
+        "w%": 51.16,
+        "h%": 23.99
+      }
+    ]
+  },
+  {
+    "file": "vachas-story-1-mobile.webp",
+    "callouts": [
+      {
+        "label": "Student sends an enquiry at 11 pm",
+        "x%": 3.85,
+        "y%": 28.36,
+        "w%": 83.08,
+        "h%": 8.67
+      },
+      {
+        "label": "Vachas AI replies instantly",
+        "x%": 13.08,
+        "y%": 38.81,
+        "w%": 83.08,
+        "h%": 13.63
+      }
+    ]
+  }
+]

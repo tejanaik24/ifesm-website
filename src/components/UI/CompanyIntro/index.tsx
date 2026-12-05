@@ -39,7 +39,7 @@ const CompanyIntro = () => {
         </Header>
         <Pillars>
           {pillars.map((pillar, i) => (
-            <Pillar key={i}>
+            <Pillar key={i} className="depth-photo">
               <Title>
                 <Image src={pillarIcons[i]} alt={pillar.title} />
                 <h3>{pillar.title}</h3>

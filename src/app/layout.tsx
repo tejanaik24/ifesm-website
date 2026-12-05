@@ -20,6 +20,7 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://ifesm.com'),
   title: 'IFESM - Industrial Fire Engineering & Safety Management',
   description: 'Proponents in delivering world class expertise solutions consistently in field of Fire & industrial Safety Management.',
   viewport: 'width=device-width, initial-scale=1',

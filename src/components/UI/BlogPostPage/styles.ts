@@ -60,7 +60,7 @@ export const Meta = styled.div`
 export const CoverImage = styled(motion.div)`
   position: relative;
   aspect-ratio: 16 / 9;
-  border-radius: 1rem;
+  border-radius: .5rem;
   overflow: hidden;
   margin-bottom: 2.5rem;
 
@@ -116,9 +116,9 @@ export const FaqList = styled.div`
 `;
 
 export const FaqItem = styled.div`
-  border-radius: 0.75rem;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  background: rgba(0, 0, 0, 0.02);
+  border-radius: .4rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
   padding: 1.25rem 1.5rem;
 
   h3 {
@@ -161,12 +161,12 @@ export const RelatedCard = styled.a`
   align-items: center;
   gap: 0.9rem;
   padding: 1rem;
-  border-radius: 0.75rem;
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: .4rem;
+  border: 1px solid var(--line);
   transition: background 0.2s ease;
 
   &:hover {
-    background: rgba(0, 0, 0, 0.03);
+    background: var(--surface);
   }
 
   .thumb {
@@ -203,7 +203,7 @@ export const CtaBanner = styled.div`
   justify-content: space-between;
   gap: 1.25rem;
   background: var(--green);
-  border-radius: 1rem;
+  border-radius: .5rem;
   padding: 1.75rem 2rem;
 
   h3 {

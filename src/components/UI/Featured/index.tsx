@@ -8,14 +8,15 @@ import RevealCover from '@/components/Common/RevealCover';
 import { useIsMobile } from '../../../../libs/useIsMobile';
 export const imageVariants = {
   hidden: {
-    scale: 1.6,
+    opacity: .82,
+    y: 10,
   },
   visible: {
-    scale: 1,
+    opacity: 1,
+    y: 0,
     transition: {
-      duration: 1.4,
-      ease: [0.6, 0.05, -0.01, 0.9],
-      delay: 0.2,
+      duration: .42,
+      ease: [0.6, 0.05, 0.01, 0.9],
     },
   },
 };
@@ -25,7 +26,7 @@ const Featured = () => {
   return (
     <Wrapper>
       <Inner>
-        <ImageContainer>
+        <ImageContainer className="depth-photo">
           <RevealCover />
           <Div
             variants={imageVariants}
@@ -36,17 +37,15 @@ const Featured = () => {
             {isMobile ? (
               <Image
                 src={featured_mobile_banner}
-                alt="featured_mobile_banner"
+                alt="IFESM industrial safety facility"
                 fill
-                priority
                 sizes="100vw"
               />
             ) : (
               <Image
                 src={big_banner}
-                alt="big_banner"
+                alt="IFESM industrial safety facility"
                 fill
-                priority
                 sizes="90vw"
               />
             )}

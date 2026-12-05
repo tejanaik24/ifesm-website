@@ -11,6 +11,10 @@ export const Wrapper = styled.section`
   grid-template-columns: 1.05fr 0.95fr;
   gap: 4rem;
   z-index: 1;
+  .enquiry-options { min-width: 0; }
+  details { border-bottom: 1px solid var(--line); margin-top: 1rem; }
+  summary { cursor: pointer; padding-block: .85rem; min-height: 44px; font-weight: 700; color: var(--emerald); }
+  details form { padding: .5rem 0 1rem; }
 
   @media (max-width: 900px) {
     grid-template-columns: 1fr;
@@ -29,21 +33,21 @@ export const ImageCtn = styled.div`
   position: relative;
   width: 100%;
   aspect-ratio: 4 / 3;
-  border-radius: 1rem;
+  border-radius: .5rem;
   overflow: hidden;
   box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, 0.12);
 
   img {
-    border-radius: 1rem;
+    border-radius: .5rem;
     object-fit: cover;
   }
 `;
 
 export const InfoCard = styled.div`
-  padding: 2.5rem;
-  border-radius: 1rem;
-  background: rgba(0, 0, 0, 0.03);
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  padding: clamp(1.1rem, 3vw, 2.5rem);
+  border-radius: .5rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
 
   h3 {
     font-size: 1.125rem;
@@ -90,7 +94,7 @@ export const Form = styled.form`
     background: var(--Background);
     color: var(--white);
     font-family: inherit;
-    font-size: 0.9375rem;
+    font-size: 1rem;
   }
 
   textarea {

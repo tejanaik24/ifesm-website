@@ -50,7 +50,7 @@ const JoinSection = () => {
         </Header>
         <TestimonialWrapper>
           {mappedTestimonials.map((t, i) => (
-            <Testimonial key={i}>
+            <Testimonial key={i} className="depth-photo">
               <Testimony>{t.testimony}</Testimony>
               <UserInfo>
                 <Name>
@@ -65,11 +65,11 @@ const JoinSection = () => {
           ))}
         </TestimonialWrapper>
         <PaginationButtonContainer>
-          <Previous onClick={previous}>
-            <Image src={ic_arrow_left} alt="arrow_left" />
+          <Previous type="button" aria-label="Previous testimonial" onClick={previous}>
+            <Image src={ic_arrow_left} alt="" />
           </Previous>
-          <Next onClick={next}>
-            <Image src={ic_arrow_right} alt="arrow_right" />
+          <Next type="button" aria-label="Next testimonial" onClick={next}>
+            <Image src={ic_arrow_right} alt="" />
           </Next>
         </PaginationButtonContainer>
       </Inner>

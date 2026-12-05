@@ -1,5 +1,8 @@
 'use client';
-import PageHeader from '@/components/UI/PageHeader';
+import Image from 'next/image';
+import ExtinguisherStage from '@/components/UI/HeroSection/ExtinguisherStage';
+import { offers } from '@/components/UI/OffersSection/constants';
+import LeadForm from '@/components/Common/LeadForm';
 import MaskText from '@/components/Common/MaskText';
 import GhostMotif from '@/components/Common/GhostMotif';
 import {
@@ -7,8 +10,9 @@ import {
   Cards,
   Card,
   CardBody,
-  CardIcon,
-  ProgramListTitle,
+  ServiceHero,
+  ServiceIndex,
+  CategoryHeading,
   ProgramGrid,
   ProgramItem,
   ApproachSection,
@@ -19,27 +23,22 @@ import {
 import { serviceCategories, approach, whyChooseUs, qualityPolicy } from './constants';
 import training_banner from '../../../../public/ifesm/pageheader-training-banner.jpg';
 
-const serviceIcons: { [key: string]: string } = {
-  'fire-engineering': '🔥',
-  'industrial-safety': '🏭',
-  'occupational-health': '🏥',
-  'hse-consultancy': '📋',
-  'safety-audits': '🔍',
-  'emergency-preparedness': '🚨',
-  'trainings': '📚',
-  'manpower-deployment': '👷',
-  'ai-digital-safety': '🤖',
-  'technical-education': '🎓',
-};
+const servicePhotos = new Map(offers.map(({ id, illustration }) => [id, illustration]));
 
 const ServicesPage = () => {
   return (
     <>
-      <PageHeader
-        title="Our Services"
-        subtitle="IFESM provides integrated fire engineering, industrial safety, HSE, technical education and workforce solutions."
-        image={training_banner}
-      />
+      <ServiceHero>
+        <div className="intro">
+          <h1>Our <em>Services</em></h1>
+          <p>IFESM provides integrated fire engineering, industrial safety, HSE, technical education and workforce solutions.</p>
+          <div className="actions">
+            <a className="quote-link" href="#get-a-quote">Get a quote</a>
+            <a className="browse-link" href="#service-categories">Browse services <span aria-hidden="true">&darr;</span></a>
+          </div>
+        </div>
+        <ExtinguisherStage image={training_banner} alt="IFESM training participants" />
+      </ServiceHero>
       <Wrapper>
         <GhostMotif
           variant="circuit"
@@ -48,29 +47,29 @@ const ServicesPage = () => {
           opacity={0.06}
         />
 
+        <CategoryHeading id="service-categories">Explore our services</CategoryHeading>
+        <ServiceIndex aria-label="Service categories">
+          {serviceCategories.map(({ id, title }) => <a key={id} href={`#${id}`}>{title}</a>)}
+        </ServiceIndex>
         <Cards>
-          {serviceCategories.map((category, i) => (
-            <Card
-              key={category.id}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.1 }}
-              transition={{ duration: 0.5, delay: i * 0.05 }}
-              whileHover={{ y: -6, boxShadow: '0 16px 40px rgba(0,0,0,0.1)' }}
-            >
-              <CardIcon>
-                <span>{serviceIcons[category.id]}</span>
-              </CardIcon>
-              <CardBody>
-                <h3>{category.title}</h3>
-                <ul>
-                  {category.services.map((service) => (
-                    <li key={service}>{service}</li>
-                  ))}
-                </ul>
-              </CardBody>
-            </Card>
-          ))}
+          {serviceCategories.map(({ id, title, services }) => {
+            const photo = servicePhotos.get(id);
+            return (
+              <Card id={id} key={id} aria-labelledby={`${id}-title`}>
+                <div className="panel">
+                  {photo && (
+                    <div className="photo">
+                      <Image src={photo} alt="" sizes="(max-width: 760px) 90vw, 560px" />
+                    </div>
+                  )}
+                  <CardBody>
+                    <h3 id={`${id}-title`}>{title}</h3>
+                    <ul>{services.map((service) => <li key={service}>{service}</li>)}</ul>
+                  </CardBody>
+                </div>
+              </Card>
+            );
+          })}
         </Cards>
 
         <ApproachSection>
@@ -100,8 +99,8 @@ const ServicesPage = () => {
             {whyChooseUs.map((item, i) => (
               <ProgramItem
                 key={item}
-                initial={{ opacity: 0, x: i % 2 === 0 ? -20 : 20 }}
-                whileInView={{ opacity: 1, x: 0 }}
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: i * 0.08 }}
               >
@@ -114,7 +113,7 @@ const ServicesPage = () => {
         <QualitySection>
           <MaskText phrases={['Quality Policy']} tag="h2" />
           <ul>
-            {qualityPolicy.map((item, i) => (
+            {qualityPolicy.map((item) => (
               <li
                 key={item}
               >
@@ -124,6 +123,9 @@ const ServicesPage = () => {
             ))}
           </ul>
         </QualitySection>
+        <section id="get-a-quote">
+          <LeadForm type="quote" service="Industrial fire and safety services" />
+        </section>
       </Wrapper>
     </>
   );

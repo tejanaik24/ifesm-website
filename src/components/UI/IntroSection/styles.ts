@@ -37,8 +37,8 @@ export const Header = styled.header`
   }
 
   h1 {
-    font-size: 4.75rem;
-    font-weight: 400;
+    font-size: var(--display-size);
+    font-weight: 700;
   }
 
   p {
@@ -51,7 +51,7 @@ export const Header = styled.header`
 
   @media (max-width: 768px) {
     h1 {
-      font-size: 2.25rem;
+      font-size: var(--display-size);
     }
 
     p {
@@ -119,7 +119,7 @@ export const Carousel = styled.div`
 export const Card = styled.div<{ $index: number; $total: number; $radius: number }>`
   position: absolute;
   inset: 0;
-  border-radius: 0.75rem;
+  border-radius: .4rem;
   overflow: hidden;
   box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, 0.25);
   transform: rotateY(${({ $index, $total }) => (360 / $total) * $index}deg)

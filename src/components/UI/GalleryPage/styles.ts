@@ -20,7 +20,7 @@ export const Grid = styled.div`
 export const GridItem = styled.div`
   position: relative;
   aspect-ratio: 4 / 3;
-  border-radius: 0.75rem;
+  border-radius: .4rem;
   overflow: hidden;
 
   img {

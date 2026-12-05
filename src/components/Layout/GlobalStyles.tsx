@@ -4,12 +4,17 @@ const styled = { createGlobalStyle };
 
 export const GlobalStyles = styled.createGlobalStyle`
   :root {
-    --Background: #F5F1E8;
-    --white: #3A3A3A;
-    --light-gray: #6b6b6b;
-    --link-color: #6b6b6b;
-    --green: #E31E24;
-    --emerald: #b3151a;
+    --Background: #f5eee5;
+    --surface: #fbf6ef;
+    --white: #271c18;
+    --light-gray: #5d504b;
+    --link-color: #5d504b;
+    --green: #c31820;
+    --emerald: #9c1519;
+    --line: #d4c4b8;
+    --display-size: clamp(2.15rem, 4.5vw, 4.3rem);
+    --section-space: clamp(3.15rem, 7.2vw, 7rem);
+    --content-width: min(90%, 80rem);
   }
 
   * {
@@ -46,6 +51,44 @@ export const GlobalStyles = styled.createGlobalStyle`
     color: inherit;
     text-decoration: none;
   }
+
+  :focus-visible {
+    outline: 2px solid #bc302e;
+    outline-offset: 4px;
+  }
+
+  main :is(h1, h2) {
+    letter-spacing: -.045em;
+    text-wrap: balance;
+  }
+
+  .home {
+    --Background: #F5F1E8;
+    --surface: #fcf8ef;
+    background: var(--Background);
+    display: flow-root;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .home .depth-photo {
+        animation: home-photo-depth linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 45%;
+      }
+    }
+    @keyframes home-photo-depth {
+      from { transform: perspective(900px) rotateX(7deg) scale(.965); }
+      to { transform: perspective(900px) rotateX(0) scale(1); }
+    }
+  }
+
+  a, button, input, select, textarea, summary { -webkit-tap-highlight-color: #c3182033; }
+  :is(input, select, textarea, button) { font-family: inherit; }
+  main [id] { scroll-margin-top: 1.1rem; }
+  .apps-back { width: var(--content-width); margin: 1rem auto 0; color: var(--emerald); }
+  .apps-back a { display: inline-flex; min-height: 44px; align-items: center; font-weight: 700; }
+  .apps-back a:hover { text-decoration: underline; }
 
   .accent {
     font-family: var(--font-accent), serif;
@@ -84,10 +127,4 @@ export const GlobalStyles = styled.createGlobalStyle`
     margin-right: 5rem;
   }
 
-  .not_complete {
-    display: none;
-  }
-
-  .complete {
-  }
 `;

@@ -43,7 +43,7 @@ const IntroSection = () => {
         </Header>
         <Edges>
           {edges.map((edge, i) => (
-            <Edge key={i}>
+            <Edge key={i} className="depth-photo">
               <Title>
                 <Image src={edge.icon} alt="icon" />
                 <MaskText phrases={new Array(edge.point)} tag="h3" />

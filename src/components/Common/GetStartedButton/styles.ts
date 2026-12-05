@@ -8,7 +8,7 @@ export const LinkTo = styled(Link)`
   align-items: center;
   border-radius: 6.25rem;
   background: var(--green);
-  color: var(--white);
+  color: #fff;
   font-size: 1rem;
   font-weight: 600;
   transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;

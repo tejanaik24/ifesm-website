@@ -1,11 +1,7 @@
 'use client';
 
-import { keyframes, styled } from 'styled-components';
+import { styled } from 'styled-components';
 
-const bob = keyframes`
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-7px); }
-`;
 
 const actionStyles = `
   min-height: 44px;
@@ -164,7 +160,6 @@ export const Trigger = styled.button`
   border: 0;
   background: transparent;
   cursor: pointer;
-  animation: ${bob} 2.8s ease-in-out infinite;
 
   ${Avatar} { width: 5.5rem; height: 5.5rem; border-width: 4px; box-shadow: 0 .75rem 2rem rgba(227,30,36,.3); }
   &:focus-visible { outline: 3px solid #E31E24; outline-offset: 4px; border-radius: 3rem; }

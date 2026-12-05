@@ -72,7 +72,7 @@ const Header = () => {
               </LogoText>
             </LogoWrapper>
           </Link>
-          <IconButton onClick={() => setIsOpen(!isOpen)} aria-label="Toggle menu">
+          <IconButton onClick={() => setIsOpen(!isOpen)} aria-label="Toggle menu" aria-expanded={isOpen} aria-controls={isOpen ? "ifesm-mobile-drawer" : undefined}>
             {isOpen ? <CloseIcon /> : <BarsIcon />}
           </IconButton>
         </MobileHeaderInner>
@@ -86,7 +86,7 @@ const Header = () => {
                 exit={{ opacity: 0 }}
                 onClick={() => setIsOpen(false)}
               />
-              <Drawer
+              <Drawer id="ifesm-mobile-drawer"
                 initial={{ x: '100%' }}
                 animate={{ x: 0 }}
                 exit={{ x: '100%' }}
@@ -104,7 +104,7 @@ const Header = () => {
                             key={j}
                             href={child.url}
                             onClick={() => setIsOpen(false)}
-                            style={{ display: 'block', marginTop: '0.75rem', marginLeft: '1rem' }}
+                            style={{ display: 'flex', marginLeft: '1rem' }}
                           >
                             <DrawerLinkTitle style={{ fontSize: '1.1rem' }}>{child.linkTo}</DrawerLinkTitle>
                           </Link>

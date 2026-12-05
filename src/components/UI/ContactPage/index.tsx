@@ -1,5 +1,6 @@
 'use client';
 import { FormEvent } from 'react';
+import LeadForm from '@/components/Common/LeadForm';
 import Image from 'next/image';
 import PageHeader from '@/components/UI/PageHeader';
 import { Wrapper, InfoColumn, ImageCtn, InfoCard, Form, MirroredMotif } from './styles';
@@ -62,25 +63,31 @@ const ContactPage = () => {
           </InfoCard>
         </InfoColumn>
 
-        <Form onSubmit={handleSubmit}>
-          <div>
-            <label htmlFor="name">Name</label>
-            <input id="name" name="name" type="text" required />
-          </div>
-          <div>
-            <label htmlFor="email">Email</label>
-            <input id="email" name="email" type="email" required />
-          </div>
-          <div>
-            <label htmlFor="phone">Phone</label>
-            <input id="phone" name="phone" type="tel" />
-          </div>
-          <div>
-            <label htmlFor="message">Message</label>
-            <textarea id="message" name="message" />
-          </div>
-          <button type="submit">Send Enquiry</button>
-        </Form>
+        <div className="enquiry-options">
+          <LeadForm type="contact" />
+          <details>
+            <summary>Send an enquiry by email</summary>
+            <Form method="post" onSubmit={handleSubmit}>
+              <div>
+                <label htmlFor="name">Name</label>
+                <input id="name" name="name" type="text" required />
+              </div>
+              <div>
+                <label htmlFor="email">Email</label>
+                <input id="email" name="email" type="email" required />
+              </div>
+              <div>
+                <label htmlFor="phone">Phone</label>
+                <input id="phone" name="phone" type="tel" />
+              </div>
+              <div>
+                <label htmlFor="message">Message</label>
+                <textarea id="message" name="message" />
+              </div>
+              <button type="submit">Send Enquiry</button>
+            </Form>
+          </details>
+        </div>
       </Wrapper>
     </>
   );

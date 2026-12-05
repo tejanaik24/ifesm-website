@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shift Ready &middot; IFESM design preview</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Barlow:wght@400;600;700&amp;display=swap">
+<style>
+:root{--bg:#191919;--panel:#272521;--ink:#F5F1E8;--muted:#D6CFC1;--line:#7A7469;--accent:#FFAB29;--signal:#FFBD55;--on:#191919;--focus:#FFBD55;--edge:clamp(15px,4vw,64px);--display:'Anton',Impact,'Arial Narrow',sans-serif;--body:'Barlow',sans-serif}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.5 var(--body)}
+a{color:inherit} img{display:block;width:100%;height:auto} button,input,select{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
+[hidden]{display:none!important}
+.wrap{width:min(100% - 2 * var(--edge),1380px);margin-inline:auto}
+header{border-bottom:1px solid var(--line)}
+.nav{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:inline-block;flex:none;padding:6px 9px;background:#f7eee2}
+.brand img{width:108px;height:auto}
+nav,.actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+nav a,.actions a,.button{display:inline-flex;min-height:46px;align-items:center;justify-content:center;text-decoration:none;line-height:1.2}
+nav a{padding-inline:9px;font-size:.91rem;font-weight:600}
+nav a:hover,.app:hover strong{text-decoration:underline;text-underline-offset:4px}
+.button{padding:11px 16px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700}
+.button.primary{background:var(--accent);border-color:var(--accent);color:var(--on)}
+.button:hover{box-shadow:inset 0 -3px currentColor}
+h1,h2,p,figure{margin:0}
+h1,h2{font-family:var(--display);line-height:.99}
+h2{font-size:clamp(2.25rem,5vw,4.6rem);letter-spacing:-.04em}
+.kicker,.caption,.proof,.ui-label{font-size:.78rem;font-weight:700;letter-spacing:.045em}
+.kicker{margin-top:12px;color:var(--signal);font-size:.86rem;letter-spacing:0}
+.caption{padding:10px 12px;color:var(--muted)}
+.actions{margin-top:25px}
+.proof{min-height:58px;display:flex;align-items:center;flex-wrap:wrap;gap:6px 24px;padding-block:13px;color:var(--muted);border-bottom:1px solid var(--line)}
+.apps{padding-block:clamp(38px,6vw,86px)}
+.apps h2{margin-bottom:20px}
+.app{display:grid;gap:5px;text-decoration:none;min-height:68px;padding:14px;line-height:1.25}
+.app strong{display:block;font-size:1.22rem}
+.app span{color:var(--muted);font-size:.89rem}
+.app small,.credit{font-size:.8rem;font-weight:700;color:var(--signal)}
+.lead{background:var(--panel);border-top:1px solid var(--line);padding-block:clamp(34px,6vw,75px)}
+.lead-inner{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(22px,5vw,75px)}
+.lead p{margin-top:12px;color:var(--muted)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:grid;gap:6px;font-size:.9rem;font-weight:700;min-width:0}
+label:last-child{grid-column:1/-1}
+input,select{width:100%;min-height:46px;padding:9px 10px;border:1px solid var(--line);border-radius:0;background:var(--bg);color:var(--ink)}
+form .button{margin-top:15px}
+form #selected-app{margin-top:8px;font-size:.9rem}
+#handoff{font-weight:700}
+#handoff a{display:inline-flex;align-items:center;min-height:44px}
+footer{border-top:1px solid var(--line);padding-block:16px;color:var(--muted);font-size:.83rem}
+footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding-inline:8px}
+@media(max-width:760px){.lead-inner{grid-template-columns:1fr}.nav{min-height:65px}nav{gap:2px}nav a{padding-inline:6px}.nav-apps{display:none}}
+@media(max-width:360px){.brand img{width:88px}.actions{gap:7px}.button{padding-inline:11px}.fields{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.hazard,.stage-art img,.stage-card{transition:none!important}}
+
+.poster{background:var(--accent);color:var(--on);padding-block:clamp(24px,5vw,65px)}
+.poster :focus-visible{outline-color:var(--on)}
+.poster .kicker{color:var(--on)}.poster .button{background:var(--accent);color:var(--on);border-color:var(--on)}
+.poster .button.primary{background:var(--on);color:var(--accent);border-color:var(--on)}
+h1{font-size:clamp(3.8rem,9.4vw,9.5rem);text-transform:uppercase;letter-spacing:.005em;font-weight:400}
+h2{font-weight:400;letter-spacing:0}
+.poster-body{display:grid;grid-template-columns:1.34fr .66fr;gap:18px;align-items:end}
+.stage-art{border:4px solid var(--on);background:var(--on);color:var(--ink)}
+.stage-art img{aspect-ratio:1.72;object-fit:cover}
+.stage-card{min-height:70px;padding:10px 13px;transition:color .16s}
+.stage-card strong{display:block;text-transform:uppercase;font-size:1.1rem;color:var(--signal)}
+.stage-buttons{display:flex;flex-wrap:wrap;margin-top:13px;gap:5px}
+.stage-buttons .button{padding-inline:12px}
+.stage-buttons .button[aria-pressed=true]{background:var(--on);color:var(--accent)}
+.app-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;border-top:4px solid var(--accent);border-bottom:1px solid var(--line)}
+.app+.app{border-left:1px solid var(--line)}.app strong{font-family:var(--display);font-weight:400}
+@media(max-width:760px){.poster-body{grid-template-columns:1fr}.stage-art{max-width:520px}.app-grid{grid-template-columns:1fr 1fr}.app:nth-child(3){border-left:0}.app:nth-child(n+3){border-top:1px solid var(--line)}}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="nav wrap">
+    <a class="brand" href="#hero-title"><img src="../../public/ifesm/ifesm-logo.png" alt="IFESM" width="108"></a>
+    <nav aria-label="Main navigation">
+      <a class="nav-apps" href="#apps">Our Safety Apps</a>
+      <a href="https://wa.me/919989315222">WhatsApp</a>
+      <a href="tel:+919989315222">Call</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+<section class="poster" aria-labelledby="hero-title">
+  <div class="wrap">
+  <div class="poster-body">
+    <div><h1 id="hero-title">Make every<br>shift safer.</h1><p class="kicker">Industrial fire &amp; safety &middot; Visakhapatnam</p><div class="actions">
+    <a class="button primary" href="#enquiry" data-intent="Get a quote">Get a quote</a>
+    <a class="button" href="#enquiry" data-intent="Free site safety check">Free site safety check</a>
+    <a class="button" href="#enquiry" data-intent="Book a demo">Book a demo</a>
+  </div></div>
+    <div><figure class="stage-art"><img id="stage-image" src="../../public/ifesm/dsc03614-510x289.jpg" alt="A group taking part in an outdoor training exercise" width="510" height="289" fetchpriority="high"><figcaption class="stage-card" aria-live="polite"><strong id="stage-title">Rehearse the response</strong><span id="stage-copy">Corporate safety training and emergency drills.</span></figcaption></figure>
+    <div class="stage-buttons" role="group" aria-label="Safety services"><button class="button" type="button" data-stage="0" aria-pressed="true">Train</button><button class="button" type="button" data-stage="1" aria-pressed="false">Assess</button><button class="button" type="button" data-stage="2" aria-pressed="false">Protect</button></div></div>
+  </div></div>
+</section>
+
+  <div class="proof wrap"><span>Est. 2001</span><span>ISO 9001:2015</span><span>MSME</span><span>55+ MNC &amp; government clients</span></div>
+  <section id="apps" class="apps wrap" aria-labelledby="apps-title">
+    <h2 id="apps-title">Our Safety Apps</h2>
+    <div class="app-grid">
+      <a class="app" href="#enquiry" data-intent="Book a demo" data-app="AURA"><strong>AURA</strong><span>AI CCTV for unsafe acts, conditions and near misses</span><small>In partnership with SAFVR</small></a>
+      <a class="app" href="#enquiry" data-intent="Book a demo" data-app="NITA"><strong>NITA</strong><span>Training &amp; certificate records</span></a>
+      <a class="app" href="#enquiry" data-intent="Book a demo" data-app="MyNIFS"><strong>MyNIFS</strong><span>HR, attendance &amp; payroll</span></a>
+      <a class="app" href="#enquiry" data-intent="Book a demo" data-app="Vachas"><strong>Vachas</strong><span>AI WhatsApp enquiry assistant</span></a>
+    </div>
+  </section>
+  <section id="enquiry" class="lead" aria-labelledby="enquiry-title">
+    <div class="wrap lead-inner">
+      <div><h2 id="enquiry-title">Talk to IFESM.</h2><p>Tell us what your site needs. This preview prepares a WhatsApp draft for you to review.</p></div>
+      <form id="lead-form">
+        <div class="fields">
+          <label>Your name <input id="person" required maxlength="80" autocomplete="name"></label>
+          <label>Company or plant <input id="company" required maxlength="120" autocomplete="organization"></label>
+          <label>How can we help?
+            <select id="intent"><option>Get a quote</option><option>Free site safety check</option><option>Book a demo</option></select>
+          </label>
+        </div>
+        <p id="selected-app" hidden></p>
+        <button class="button primary" type="submit">Prepare WhatsApp draft</button>
+        <noscript><p><a href="https://wa.me/919989315222">Open WhatsApp to contact IFESM</a></p></noscript>
+        <p id="handoff" hidden><a id="whatsapp-draft" href="https://wa.me/919989315222">Review draft in WhatsApp</a></p>
+      </form>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><span>IFESM &middot; Industrial Fire Engineering &amp; Safety Management</span><span><a href="https://wa.me/919989315222">WhatsApp</a><a href="tel:+919989315222">Call +91 99893 15222</a></span></div></footer>
+<script>
+const form = document.querySelector('#lead-form');
+const intent = document.querySelector('#intent');
+const handoff = document.querySelector('#handoff');
+const draft = document.querySelector('#whatsapp-draft');
+const selectedApp = document.querySelector('#selected-app');
+let app = '';
+document.querySelectorAll('[data-intent]').forEach(link => link.addEventListener('click', () => {
+  intent.value = link.dataset.intent;
+  app = link.dataset.app || '';
+  selectedApp.textContent = app ? 'Selected app: ' + app : '';
+  selectedApp.hidden = !app;
+  handoff.hidden = true;
+}));
+form.addEventListener('input', () => { handoff.hidden = true; });
+intent.addEventListener('change', () => {
+  app = '';
+  selectedApp.hidden = true;
+});
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const person = document.querySelector('#person');
+  const company = document.querySelector('#company');
+  for (const field of [person, company]) {
+    field.value = field.value.trim();
+    if (!field.reportValidity()) return;
+  }
+  const topic = app ? intent.value + ' for ' + app : intent.value;
+  const message = 'Hi IFESM, I am ' + person.value + ' from ' + company.value + '. I would like to enquire about: ' + topic + '.';
+  draft.href = 'https://wa.me/919989315222?text=' + encodeURIComponent(message);
+  handoff.hidden = false;
+  draft.focus();
+});
+
+const stages = [
+  ['dsc03614-510x289.jpg', 'A group taking part in an outdoor training exercise', 'Rehearse the response', 'Corporate safety training and emergency drills.'],
+  ['workpermit-606x306.jpg', 'Two workers reviewing paperwork at an industrial site', 'Identify site hazards', 'Safety audits and hazard identification and risk assessment.'],
+  ['fire-fighting-510x258.jpg', 'Workers practising firefighting beside a controlled flame', 'Plan for fire', 'Fire engineering and protection services.']
+];
+const stageButtons = document.querySelectorAll('[data-stage]');
+stageButtons.forEach(button => button.addEventListener('click', () => {
+  const [file, alt, title, copy] = stages[Number(button.dataset.stage)];
+  const photo = document.querySelector('#stage-image');
+  photo.src = '../../public/ifesm/' + file;
+  photo.alt = alt;
+  document.querySelector('#stage-title').textContent = title;
+  document.querySelector('#stage-copy').textContent = copy;
+  stageButtons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+}));
+
+</script>
+</body>
+</html>

@@ -47,7 +47,7 @@ const FinancialFreedom = () => {
             </>
           )}
         </Header>
-        <BannerCtn>
+        <BannerCtn className="depth-photo">
           <RevealCover />
           <Div
             variants={imageVariants}
@@ -65,19 +65,12 @@ const FinancialFreedom = () => {
               <span>SITE 038 — WORK AT HEIGHT — CLEARED</span>
               <span>SITE 042 — SCAFFOLDING INSPECTION — CLEARED</span>
               <span>SITE 049 — LOTO AUDIT — CLEARED</span>
-              {/* Duplicate for seamless loop */}
-              <span>SITE 014 — HIRA AUDIT — CLEARED</span>
-              <span>SITE 027 — FIRE FIGHTING TRAINING — 0 INCIDENTS</span>
-              <span>SITE 031 — CONFINED SPACE ENTRY — CLEARED</span>
-              <span>SITE 038 — WORK AT HEIGHT — CLEARED</span>
-              <span>SITE 042 — SCAFFOLDING INSPECTION — CLEARED</span>
-              <span>SITE 049 — LOTO AUDIT — CLEARED</span>
             </TickerTrack>
           </TickerStrip>
         </BannerCtn>
         <Edges>
           {edges.map((edge, i) => (
-            <Edge key={i}>
+            <Edge key={i} className="depth-photo">
               <Title>
                 <Image src={edge.icon} alt="icon" />
                 <MaskText phrases={new Array(edge.point)} tag="h3" />

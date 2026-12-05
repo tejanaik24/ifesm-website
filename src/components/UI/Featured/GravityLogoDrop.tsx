@@ -1,55 +1,67 @@
 'use client';
-import { useRef } from 'react';
-import { useInView, useReducedMotion } from 'framer-motion';
-import Physics from '@/components/originkit/ui/gravitygallery';
+
+import Image from 'next/image';
+import dynamic from 'next/dynamic';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ClientLogo } from './logos';
-import { DropWrap, StaticGrid, StaticCard } from './gravityStyles';
+import dropAtlas from './dropAtlas.json';
+import { DropWrap, LogoNames, StaticGrid, StaticCard } from './gravityStyles';
 
-const GravityLogoDrop = ({
-  logos,
-  size,
-  height,
-}: {
-  logos: ClientLogo[];
-  size: number;
-  height: string;
-}) => {
+const Physics = dynamic(() => import('@/components/originkit/ui/gravitygallery'), { ssr: false });
+
+export default function GravityLogoDrop({ logos, animate = false }: { logos: ClientLogo[]; animate?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: '-10%', amount: 0.3 });
-  const reduceMotion = useReducedMotion();
+  const [width, setWidth] = useState(0);
+  const [readyWidth, setReadyWidth] = useState(0);
+  const slots = useMemo(() => logos.map(({ name }) => dropAtlas.indexOf(name)), [logos]);
+  const canAnimate = animate && slots.length > 0 && slots.every((slot) => slot >= 0);
 
-  if (reduceMotion) {
-    return (
-      <StaticGrid>
-        {logos.map(logo => (
-          <StaticCard key={logo.name}>
-            <img src={logo.src.src} alt={logo.name} />
-          </StaticCard>
-        ))}
-      </StaticGrid>
-    );
-  }
+  useEffect(() => {
+    const stage = ref.current;
+    if (!stage || !canAnimate) return;
+    const preference = matchMedia('(prefers-reduced-motion: reduce)');
+    let entered = false;
+    const measure = () => {
+      setWidth(entered && !preference.matches ? stage.clientWidth : 0);
+      if (preference.matches) setReadyWidth(0);
+    };
+    const resize = new ResizeObserver(measure);
+    const view = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      entered = true;
+      measure();
+      view.disconnect();
+    }, { threshold: .35 });
+    resize.observe(stage);
+    view.observe(stage);
+    preference.addEventListener('change', measure);
+    return () => {
+      resize.disconnect();
+      view.disconnect();
+      preference.removeEventListener('change', measure);
+    };
+  }, [canAnimate]);
+
+  const grid = (
+    <StaticGrid>
+      {logos.map((logo) => (
+        <StaticCard key={logo.name}>
+          <Image src={logo.src} alt={logo.name} />
+        </StaticCard>
+      ))}
+    </StaticGrid>
+  );
+
+  if (!canAnimate) return grid;
 
   return (
-    <DropWrap ref={ref} $height={height}>
-      {inView && (
-        <Physics
-          images={logos.map(logo => ({ src: logo.src.src, alt: logo.name }))}
-          count={logos.length}
-          size={size}
-          shape="circle"
-          color="#FFFFFF"
-          ringColor="var(--green)"
-          friction={3}
-          mouseEnable
-          hoverRepel
-          gravY={1}
-          gravX={0}
-          wallOptions={{ top: false, bottom: true, left: true, right: true }}
-        />
-      )}
+    <DropWrap ref={ref} data-logo-drop>
+      {width > 0 && <Physics key={width} width={width} slots={slots} onReady={setReadyWidth} />}
+      {width > 0 && readyWidth === width ? (
+        <LogoNames aria-label="More IFESM clients">
+          {logos.map(({ name }) => <li key={name}>{name}</li>)}
+        </LogoNames>
+      ) : grid}
     </DropWrap>
   );
-};
-
-export default GravityLogoDrop;
+}

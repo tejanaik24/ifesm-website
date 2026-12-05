@@ -1,13 +1,13 @@
-import offer_manpower_team from '../../../../public/ifesm/offer_manpower_team.jpg';
-import offer_corporate_trainings from '../../../../public/ifesm/offer_corporate_trainings.jpg';
-import offer_safety_audits from '../../../../public/ifesm/offer_safety_audits.jpg';
-import offer_ai_digital_safety from '../../../../public/ifesm/offer_ai_digital_safety.jpg';
-import offer_technical_education from '../../../../public/ifesm/offer_technical_education.jpg';
-import offer_fire_engineering from '../../../../public/ifesm/offer_fire_engineering.jpg';
-import offer_industrial_safety from '../../../../public/ifesm/offer_industrial_safety.jpg';
-import offer_health_environment from '../../../../public/ifesm/offer_health_environment.jpg';
-import offer_hse_consultancy from '../../../../public/ifesm/offer_hse_consultancy.jpg';
-import offer_emergency_drill from '../../../../public/ifesm/offer_emergency_drill.jpg';
+import offer_manpower_team from '../../../../public/ifesm/service-previews/offer_manpower_team.webp';
+import offer_corporate_trainings from '../../../../public/ifesm/service-previews/offer_corporate_trainings.webp';
+import offer_safety_audits from '../../../../public/ifesm/service-previews/offer_safety_audits.webp';
+import offer_ai_digital_safety from '../../../../public/ifesm/service-previews/offer_ai_digital_safety.webp';
+import offer_technical_education from '../../../../public/ifesm/service-previews/offer_technical_education.webp';
+import offer_fire_engineering from '../../../../public/ifesm/service-previews/offer_fire_engineering.webp';
+import offer_industrial_safety from '../../../../public/ifesm/service-previews/offer_industrial_safety.webp';
+import offer_health_environment from '../../../../public/ifesm/service-previews/offer_health_environment.webp';
+import offer_hse_consultancy from '../../../../public/ifesm/service-previews/offer_hse_consultancy.webp';
+import offer_emergency_drill from '../../../../public/ifesm/service-previews/offer_emergency_drill.webp';
 import ifesm_logo from '../../../../public/ifesm/ifesm-logo.png';
 
 export { ifesm_logo };
@@ -19,7 +19,7 @@ export const offers = [
     title: 'Manpower Deployment',
     details:
       'Deputation of certified Safety Officers, HSE Engineers, Fire Officers, Fire Marshals, and Project Safety Teams for industrial plants & construction sites.',
-    link: '/services#manpower-deployment',
+    id: 'manpower-deployment',
   },
   {
     categoryNumber: '02',
@@ -27,7 +27,7 @@ export const offers = [
     title: 'Corporate & Specialized Trainings',
     details:
       'Hands-on industrial safety training covering Work at Height, Confined Space, Defensive Driving (DDT), Scaffolding, and Certified First Aid.',
-    link: '/services#trainings',
+    id: 'trainings',
   },
   {
     categoryNumber: '03',
@@ -35,7 +35,7 @@ export const offers = [
     title: 'Safety Audits & Incident Investigation',
     details:
       'Rigorous third-party fire, electrical, construction safety audits, and forensic fire incident investigations with actionable corrective action reports.',
-    link: '/services#safety-audits',
+    id: 'safety-audits',
   },
   {
     categoryNumber: '04',
@@ -43,7 +43,7 @@ export const offers = [
     title: 'AI-Enabled Digital Safety',
     details:
       'Cutting-edge AI computer vision for real-time PPE detection, unsafe act monitoring, digital Permit-to-Work, and predictive HSE analytics dashboards.',
-    link: '/services#ai-digital-safety',
+    id: 'ai-digital-safety',
   },
   {
     categoryNumber: '05',
@@ -51,7 +51,7 @@ export const offers = [
     title: 'Technical Education & Programs',
     details:
       'Government & University recognized Diplomas, Advanced Diplomas, Certificate Courses, and Internship & Executive Development programs in Fire & Safety.',
-    link: '/services#technical-education',
+    id: 'technical-education',
   },
   {
     categoryNumber: '06',
@@ -59,7 +59,7 @@ export const offers = [
     title: 'Fire Engineering Services',
     details:
       'Turnkey fire risk assessment, audit, detection & suppression system design, hydrants, sprinklers, and emergency evacuation planning for industrial facilities.',
-    link: '/services#fire-engineering',
+    id: 'fire-engineering',
   },
   {
     categoryNumber: '07',
@@ -67,7 +67,7 @@ export const offers = [
     title: 'Industrial Safety Services',
     details:
       'End-to-end hazard identification (HIRA), machine safety guarding, LOTO (Lockout/Tagout), Permit-to-Work, and Behaviour Based Safety (BBS) engineering.',
-    link: '/services#industrial-safety',
+    id: 'industrial-safety',
   },
   {
     categoryNumber: '08',
@@ -75,7 +75,7 @@ export const offers = [
     title: 'Occupational Health & Environment',
     details:
       'Industrial hygiene monitoring, noise & heat stress evaluation, indoor air quality testing, chemical exposure control, and ergonomics advisory.',
-    link: '/services#occupational-health',
+    id: 'occupational-health',
   },
   {
     categoryNumber: '09',
@@ -83,7 +83,7 @@ export const offers = [
     title: 'HSE Consultancy & Compliance',
     details:
       'Statutory Factory Act compliance, ISO 45001 (OH&S) & ISO 14001 (EMS) implementation support, gap assessment, and corporate HSE management systems.',
-    link: '/services#hse-consultancy',
+    id: 'hse-consultancy',
   },
   {
     categoryNumber: '10',
@@ -91,7 +91,7 @@ export const offers = [
     title: 'Emergency Preparedness & Drills',
     details:
       'On-site emergency response plan (OERP) design, disaster management, business continuity planning, and live emergency response team (ERT) mock drills.',
-    link: '/services#emergency-preparedness',
+    id: 'emergency-preparedness',
   },
 ];
 

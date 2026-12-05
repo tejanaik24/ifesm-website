@@ -2,8 +2,8 @@
 import { styled } from 'styled-components';
 
 export const Body = styled.div`
-  h1,
-  p {
+  @media (prefers-reduced-motion: reduce) {
+    :is(h1, h2, h3, p) { transform: none !important; }
   }
 `;
 

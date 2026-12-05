@@ -1,112 +1,59 @@
 'use client';
+
 import { styled } from 'styled-components';
 
-export const Wrapper = styled.section<{ $hasImage?: boolean; $tall?: boolean }>`
+export const Wrapper = styled.section<{ $hasImage: boolean; $tall?: boolean; $hasLogos: boolean }>`
   position: relative;
-  width: ${props => props.$hasImage ? '100%' : '90%'};
-  max-width: ${props => props.$hasImage ? 'none' : '56rem'};
-  margin-top: ${props => props.$hasImage ? '0' : '8.25rem'};
-  margin-left: auto;
-  margin-right: auto;
-  text-align: center;
-  padding-bottom: ${props => props.$hasImage ? '0' : '4rem'};
-  overflow: ${props => props.$hasImage ? 'hidden' : 'visible'};
-  height: ${props => props.$hasImage ? (props.$tall ? '620px' : '400px') : 'auto'};
-  display: ${props => props.$hasImage ? 'flex' : 'block'};
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-
-  @media (max-width: 768px) {
-    margin-top: ${props => props.$hasImage ? '0' : '6.25rem'};
-    height: ${props => props.$hasImage ? (props.$tall ? '540px' : '300px') : 'auto'};
-    overflow: hidden;
-  }
+  isolation: isolate;
+  display: grid;
+  align-content: end;
+  gap: 1.25rem;
+  overflow: hidden;
+  color: #fff4ec;
+  background: #2c1c17;
+  border-bottom: 1px solid #795749;
+  min-height: ${({ $hasImage, $tall }) => $hasImage ? ($tall ? 'clamp(25rem, 44vw, 38rem)' : 'clamp(17rem, 32vw, 29rem)') : 'clamp(13rem, 27vw, 22rem)'};
+  padding: ${({ $hasLogos }) => $hasLogos ? '3rem' : 'clamp(2.5rem, 7vw, 6rem)'} 0 clamp(1.9rem, 5vw, 4rem);
 `;
 
-export const HeroLogoSide = styled.div<{ $side: 'left' | 'right' }>`
-  position: absolute;
-  top: 0;
-  ${props => (props.$side === 'left' ? 'left: 0;' : 'right: 0;')}
-  /* Fills everything outside the centered title's own column (56rem, so
-     28rem to each side), down to a floor so it never gets too cramped. */
-  width: max(7.5rem, calc(50% - 28rem));
-  height: 100%;
-  z-index: 2;
-
-  @media (max-width: 768px) {
-    width: 9.5rem;
-  }
-`;
-
-export const HeroLogoCenter = styled.div`
-  position: absolute;
-  /* Mirrors HeroLogoSide's inset so this exactly fills the gap between the
-     two side zones, starting below the title so it never covers the text. */
-  left: max(7.5rem, calc(50% - 28rem));
-  right: max(7.5rem, calc(50% - 28rem));
-  top: 64%;
-  bottom: 0;
-  z-index: 2;
+export const LogoBand = styled.div`
+  position: relative;
+  width: var(--content-width);
+  margin: auto;
+  border-top: 1px solid #a48172;
+  padding-top: .85rem;
 `;
 
 export const BannerBackground = styled.div`
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 1;
+  z-index: -1;
+  inset: 0;
 `;
 
 export const Overlay = styled.div`
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(
-    180deg,
-    rgba(58, 58, 58, 0.4) 0%,
-    rgba(58, 58, 58, 0.85) 100%
-  );
-  background-color: rgba(58, 58, 58, 0.5);
-  z-index: 2;
+  inset: 0;
+  background: linear-gradient(90deg, #231712ef, #23171240), linear-gradient(0deg, #231712dc, transparent 85%);
 `;
 
-export const ContentCtn = styled.div<{ $hasImage?: boolean }>`
-  position: ${props => props.$hasImage ? 'relative' : 'static'};
-  z-index: 2;
-  width: 90%;
-  max-width: 56rem;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-
-  h1 {
-    font-size: 3rem;
-    font-weight: 500;
-    line-height: 1.1;
-    padding-bottom: 1rem;
-    color: ${props => props.$hasImage ? '#F5F1E8' : 'inherit'};
+export const ContentCtn = styled.div`
+  width: var(--content-width);
+  margin-inline: auto;
+  position: relative;
+  &::before {
+    content: '';
+    display: block;
+    width: 2.75rem;
+    height: 3px;
+    margin-bottom: .85rem;
+    background: #ff7b66;
   }
-
+  h1 { font-size: clamp(2.55rem, 6vw, 6rem); line-height: 1; }
   p {
-    color: ${props => props.$hasImage ? '#e0dcd3' : 'var(--link-color)'};
-    font-size: 1.125rem;
-    line-height: 1.6rem;
-    max-width: ${props => props.$hasImage ? '42rem' : 'none'};
-  }
-
-  @media (max-width: 768px) {
-    h1 {
-      font-size: 2rem;
-    }
-
-    p {
-      font-size: 1rem;
-    }
+    margin-top: .85rem;
+    max-width: 43rem;
+    color: #f1dcd0;
+    font-size: clamp(1rem, 1.7vw, 1.23rem);
+    line-height: 1.55;
   }
 `;

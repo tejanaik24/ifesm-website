@@ -1,32 +1,40 @@
 'use client';
 
+import { MotionConfig } from 'framer-motion';
 import { ReactLenis } from '@studio-freight/react-lenis';
+import { useEffect, useState } from 'react';
 import StyledComponentsRegistry from '../../../libs/registry';
 import { GlobalStyles } from './GlobalStyles';
-import { Footer, Header, Preloader, FloatingActions, CareerAdvisorWidget } from '..';
-import { useState } from 'react';
+import { Footer, Header, FloatingActions, CareerAdvisorWidget } from '..';
+
+const scrollOptions = {
+  easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+  smoothTouch: false,
+  syncTouch: false,
+};
 
 const Layout = ({ children }: { children: React.ReactNode }) => {
-  const [complete, setComplete] = useState(false);
+  const [smoothWheel, setSmoothWheel] = useState(false);
+  useEffect(() => {
+    const preference = matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => setSmoothWheel(!preference.matches);
+    update();
+    preference.addEventListener('change', update);
+    return () => preference.removeEventListener('change', update);
+  }, []);
+
   return (
     <StyledComponentsRegistry>
-      <ReactLenis
-        root
-        options={{
-          easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-          smoothTouch: false,
-        }}
-      >
-        <GlobalStyles />
-        <Preloader setComplete={setComplete} />
-        <div className={complete ? 'complete' : 'not_complete'}>
+      <MotionConfig reducedMotion="user">
+        <ReactLenis root options={{ ...scrollOptions, smoothWheel }}>
+          <GlobalStyles />
           <Header />
           {children}
           <Footer />
           <CareerAdvisorWidget />
           <FloatingActions />
-        </div>
-      </ReactLenis>
+        </ReactLenis>
+      </MotionConfig>
     </StyledComponentsRegistry>
   );
 };

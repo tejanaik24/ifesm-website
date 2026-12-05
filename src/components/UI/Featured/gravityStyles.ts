@@ -1,46 +1,49 @@
 'use client';
+
 import { styled } from 'styled-components';
 
-export const DropWrap = styled.div<{ $height: string }>`
+export const DropWrap = styled.div`
   position: relative;
-  width: 100%;
-  height: ${({ $height }) => $height};
-  margin-top: 1.25rem;
+  display: grid;
+  align-items: end;
+  height: clamp(17.5rem, 29vw, 22rem);
+  margin-top: .8rem;
+  border-bottom: 2px solid var(--green);
+  background: linear-gradient(0deg, #e8dacb, transparent 72%);
+  & > div { min-width: 0; }
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    touch-action: pan-y pinch-zoom;
+  }
+  @media (prefers-reduced-motion: reduce) { height: auto; padding-bottom: .7rem; }
+`;
+
+export const LogoNames = styled.ul`
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 `;
 
 export const StaticGrid = styled.div`
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 1.25rem;
-  margin-top: 1.25rem;
+  gap: .5rem;
+  margin: .65rem auto 0;
 `;
 
 export const StaticCard = styled.div`
-  flex-shrink: 0;
-  width: 6.875rem;
-  height: 6.875rem;
-  border-radius: 50%;
-  background: #fff;
-  border: 2px solid var(--green);
-  box-shadow:
-    0 2px 14px rgba(227, 30, 36, 0.18),
-    0 1px 4px rgba(0, 0, 0, 0.07);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  padding: 1.1rem;
-
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-  }
-
-  @media (max-width: 768px) {
-    width: 4.5rem;
-    height: 4.5rem;
-    padding: 0.75rem;
-  }
+  width: clamp(3.2rem, 6vw, 5.3rem);
+  height: clamp(2.55rem, 5vw, 4rem);
+  padding: .38rem;
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  img { width: 100%; height: 100%; object-fit: contain; min-height: 0; }
 `;

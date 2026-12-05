@@ -33,6 +33,7 @@ export const links = [
     url: '/services',
     linkTo: 'Services',
   },
+  { url: '/apps', linkTo: 'Apps' },
   {
     url: '/clients',
     linkTo: 'Clients',

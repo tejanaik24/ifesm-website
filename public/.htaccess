@@ -1,5 +1,8 @@
 RewriteEngine On
 
+RewriteRule ^apps/?$ apps.html [L]
+RewriteRule ^apps/(aura|nita|mynifs|vachas)/?$ apps/$1.html [L]
+
 RewriteRule ^careers/?$ careers.html [L]
 RewriteRule ^clients/?$ clients.html [L]
 RewriteRule ^contact/?$ contact.html [L]

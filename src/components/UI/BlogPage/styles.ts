@@ -20,10 +20,10 @@ export const Grid = styled(motion.div)`
 `;
 
 export const Card = styled(motion.article)`
-  border-radius: 1rem;
+  border-radius: .5rem;
   overflow: hidden;
-  background: rgba(0, 0, 0, 0.03);
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: var(--surface);
+  border: 1px solid var(--line);
   display: flex;
   flex-direction: column;
   transition: box-shadow 0.3s ease;

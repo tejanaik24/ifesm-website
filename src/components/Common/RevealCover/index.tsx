@@ -3,13 +3,13 @@ import { motion } from 'framer-motion';
 import styled from 'styled-components';
 const variant = {
   hidden: {
-    width: '100%',
+    opacity: .24,
   },
   visible: {
-    width: '0%',
+    opacity: 0,
     transition: {
-      duration: 1.4,
-      ease: [0.6, 0.05, -0.01, 0.9],
+      duration: .42,
+      ease: [0.6, 0.05, 0.01, 0.9],
     },
   },
 };
@@ -37,6 +37,8 @@ const Reveal = styled(motion.div)`
   height: 100%;
   background-color: var(--Background);
   z-index: 10;
+  pointer-events: none;
+  @media (prefers-reduced-motion: reduce) { display: none; }
 
   @media (max-width: 599px) {
     border-radius: 0;

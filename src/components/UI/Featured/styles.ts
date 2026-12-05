@@ -2,31 +2,33 @@
 import { motion } from 'framer-motion';
 import { styled } from 'styled-components';
 
-export const Wrapper = styled.section``;
+export const Wrapper = styled.section`
+  padding-bottom: 1.2rem;
+`;
 
 export const Inner = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin: 3.5rem auto 0;
+  margin: var(--section-space) auto 0;
   max-width: 1440px;
   width: 90%;
 
   h2 {
     color: var(--link-color);
     font-size: 1.25rem;
-    font-weight: 500;
+    font-weight: 700;
     text-transform: uppercase;
-    margin-top: 6.5rem;
+    margin-top: 2rem;
   }
 
   @media (max-width: 768px) {
-    margin-top: 5rem;
+    margin-top: var(--section-space);
 
     h2 {
       font-size: 1rem;
-      font-weight: 500;
-      margin-top: 3.75rem;
+      font-weight: 700;
+      margin-top: 1.45rem;
     }
   }
 `;
@@ -48,7 +50,7 @@ export const ImageContainer = styled.div`
     border-radius: 0.5rem;
 
     img {
-      height: 23.75rem;
+      height: 14rem;
     }
   }
 `;
@@ -61,11 +63,11 @@ export const ParallaxImages = styled.div`
 
 export const Div = styled(motion.div)`
   position: relative;
-  height: 35rem;
+  height: clamp(15rem, 40vw, 32rem);
   overflow: hidden;
 
   @media (max-width: 599px) {
-    height: 23.75rem;
+    height: 14rem;
     
      img {
       object-fit: cover;

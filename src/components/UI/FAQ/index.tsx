@@ -1,6 +1,6 @@
 'use client';
-import React, { useRef, useState } from 'react';
-import { AnimatePresence, useInView } from 'framer-motion';
+import React, { useId, useState } from 'react';
+import { AnimatePresence } from 'framer-motion';
 import {
   Accordion,
   AccordionItem,
@@ -14,7 +14,6 @@ import ic_chevron_down from '../../../../public/svgs/ic_chevron_down.svg';
 import { MaskText } from '@/components';
 import { useIsMobile } from '../../../../libs/useIsMobile';
 import {
-  animate,
   desktopHeaderPhrase,
   faqData,
   mobileHeaderPhrase,
@@ -27,12 +26,7 @@ const FAQ = () => {
     setOpenItem(openItem === index ? null : index);
   };
 
-  const accordionRef = useRef(null);
-  const isInView = useInView(accordionRef, {
-    once: true,
-    margin: '-10%',
-    amount: 0.4,
-  });
+  const panelId = useId();
 
   const isMobile = useIsMobile();
 
@@ -44,25 +38,17 @@ const FAQ = () => {
         ) : (
           <MaskText phrases={desktopHeaderPhrase} tag="h1" />
         )}
-        <Accordion ref={accordionRef}>
+        <Accordion className="depth-photo">
           {faqData.map((item, index) => (
-            <AccordionItem
-              variants={animate}
-              initial="initial"
-              animate={isInView ? 'open' : ''}
-              custom={index}
-              key={index}
-            >
-              <Question onClick={() => toggleItem(index)}>
+            <AccordionItem key={index}>
+              <Question type="button" aria-expanded={openItem === index} aria-controls={openItem === index ? `${panelId}-${index}` : undefined} onClick={() => toggleItem(index)}>
                 {item.question}
-                <Image src={ic_chevron_down} alt="cheveron down" />
+                <Image src={ic_chevron_down} alt="" />
               </Question>
               <AnimatePresence>
                 {openItem === index && (
                   <Answer
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: 'auto' }}
-                    exit={{ opacity: 0, height: 0 }}
+                    id={`${panelId}-${index}`}
                   >
                     {item.answer}
                   </Answer>

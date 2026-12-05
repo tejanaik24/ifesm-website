@@ -1,11 +1,11 @@
-﻿'use client';
+'use client';
 import { styled } from 'styled-components';
 import { motion } from 'framer-motion';
 
 export const Wrapper = styled.section`
   width: 90%;
   max-width: 80rem;
-  margin: 0 auto 6rem;
+  margin: clamp(2.1rem, 5vw, 4rem) auto var(--section-space);
   position: relative;
 `;
 
@@ -13,7 +13,7 @@ export const StatsSection = styled.section`
   margin-bottom: 4rem;
 
   h2 {
-    font-size: 1.75rem;
+    font-size: clamp(1.6rem, 3vw, 2.55rem);
     font-weight: 600;
     text-align: center;
     margin-bottom: 2rem;
@@ -34,8 +34,9 @@ export const StatsGrid = styled.div`
 export const StatCard = styled(motion.div)`
   text-align: center;
   padding: 2rem 1.5rem;
-  background: linear-gradient(135deg, rgba(0,0,0,0.03) 0%, rgba(0,0,0,0.06) 100%);
-  border-radius: 1rem;
+  background: var(--surface);
+  border-top: 2px solid var(--green);
+  border-radius: .5rem;
   border: 1px solid rgba(0, 0, 0, 0.05);
 
   .stat-value {
@@ -70,7 +71,7 @@ export const GalleryGrid = styled.div`
 export const GalleryItem = styled(motion.div)`
   position: relative;
   aspect-ratio: 4 / 3;
-  border-radius: 0.75rem;
+  border-radius: .4rem;
   overflow: hidden;
   cursor: pointer;
 
@@ -115,7 +116,7 @@ export const CategoryList = styled.div`
 `;
 
 export const CategoryTitle = styled.h2`
-  font-size: 1.75rem;
+  font-size: clamp(1.6rem, 3vw, 2.55rem);
   font-weight: 600;
   text-align: center;
   padding-bottom: 2rem;
@@ -124,9 +125,9 @@ export const CategoryTitle = styled.h2`
 
 export const CategoryCard = styled(motion.div)`
   padding: 2rem;
-  border-radius: 1rem;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  background: rgba(0, 0, 0, 0.02);
+  border-radius: .5rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
   transition: all 0.3s ease;
 
   .card-header {
@@ -160,22 +161,22 @@ export const CategoryCard = styled(motion.div)`
 
 export const CtaBlock = styled(motion.div)`
   text-align: center;
-  padding: 4rem 2rem;
-  border-radius: 1.5rem;
+  padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 4vw, 2rem);
+  border-radius: .5rem;
   background: linear-gradient(135deg, var(--emerald) 0%, #8b0f14 100%);
 
   h2 {
     font-size: 2rem;
     font-weight: 600;
     padding-bottom: 1rem;
-    color: var(--white);
+    color: var(--Background);
   }
 
   p {
     font-size: 1.0625rem;
     opacity: 0.9;
     padding-bottom: 1.5rem;
-    color: var(--white);
+    color: var(--Background);
     max-width: 600px;
     margin: 0 auto;
     line-height: 1.6;
@@ -185,7 +186,7 @@ export const CtaBlock = styled(motion.div)`
     display: inline-block;
     padding: 1rem 2.5rem;
     border-radius: 8px;
-    background: var(--white);
+    background: var(--surface);
     color: var(--emerald);
     font-weight: 600;
     font-size: 1rem;

@@ -2,24 +2,18 @@
 import { styled } from 'styled-components';
 
 export const Wrapper = styled.section`
-  margin-top: 11.25rem;
+  margin-top: var(--section-space);
 
-  @media (max-width: 768px) {
-    margin-top: 6.25rem;
-  }
 `;
 
 export const Inner = styled.div`
   width: 90%;
   max-width: 1440px;
-  margin: 0 auto 8.25rem;
+  margin: 0 auto var(--section-space);
   display: flex;
   flex-direction: column;
   align-items: center;
 
-  @media (max-width: 768px) {
-    margin-bottom: 6rem;
-  }
 `;
 
 export const Header = styled.header`
@@ -28,12 +22,12 @@ export const Header = styled.header`
   align-items: center;
   gap: 1.5rem;
   max-width: 56rem;
-  margin: 0 auto 7.75rem;
+  margin: 0 auto clamp(1.75rem, 4vw, 3.4rem);
   text-align: center;
 
   h1 {
-    font-size: 4.75rem;
-    font-weight: 400;
+    font-size: var(--display-size);
+    font-weight: 700;
   }
 
   p {
@@ -45,10 +39,10 @@ export const Header = styled.header`
   }
 
   @media (max-width: 768px) {
-    margin-bottom: 5rem;
+    margin-bottom: clamp(1.75rem, 4vw, 3.4rem);
 
     h1 {
-      font-size: 2.25rem;
+      font-size: var(--display-size);
     }
 
     p {
@@ -59,10 +53,10 @@ export const Header = styled.header`
 `;
 
 export const BannerCtn = styled.div`
-  margin-bottom: 5rem;
+  margin-bottom: clamp(1.75rem, 4vw, 3.4rem);
   width: 100%;
   position: relative;
-  aspect-ratio: 510 / 289;
+  display: grid;
   overflow: hidden;
   border-radius: 0.75rem;
 
@@ -71,9 +65,6 @@ export const BannerCtn = styled.div`
     object-fit: cover;
   }
 
-  @media (max-width: 768px) {
-    aspect-ratio: 510 / 289;
-  }
 `;
 
 export const Edges = styled.div`
@@ -113,34 +104,29 @@ export const Title = styled.div`
 `;
 
 export const BriefNote = styled.div`
-  max-height: 54.75rem;
-  padding: 8.25rem 4.5rem;
-  background: var(--emerald);
+  width: var(--content-width);
+  margin-inline: auto;
+  padding-block: clamp(1.8rem, 5vw, 4rem);
+  background: var(--Background);
+  border-block: 1px solid var(--line);
 
   p {
-    color: var(--Background, #070606);
-    font-size: 8rem;
+    color: var(--emerald);
+    font: italic 500 clamp(2.45rem, 6.8vw, 6.5rem)/1.05 var(--font-accent), Georgia, serif;
     font-weight: 400;
     max-width: 1440px;
   }
 
   @media (max-width: 768px) {
-    padding: 2rem 1.5rem;
     p {
-      font-size: 3.75rem;
+      font-size: var(--display-size);
     }
   }
 `;
 
 export const TickerStrip = styled.div`
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  z-index: 2;
-  overflow: hidden;
-  background: rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(2px);
+  position: relative;
+  background: #2c1c17;
   padding: 0.45rem 0;
   border-bottom-left-radius: 0.75rem;
   border-bottom-right-radius: 0.75rem;
@@ -148,21 +134,11 @@ export const TickerStrip = styled.div`
 
 export const TickerTrack = styled.div`
   display: flex;
-  gap: 3rem;
-  white-space: nowrap;
-  animation: ticker-scroll 28s linear infinite;
-
-  @keyframes ticker-scroll {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(-50%);
-    }
-  }
+  flex-wrap: wrap;
+  gap: .45rem 1.35rem;
+  padding: .45rem .9rem;
 
   span {
-    flex-shrink: 0;
     font-size: 0.75rem;
     font-weight: 500;
     letter-spacing: 0.08em;

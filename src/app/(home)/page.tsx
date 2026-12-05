@@ -10,12 +10,14 @@ import {
   JoinSection,
   OffersSection,
 } from '@/components';
+import HomeApps from '@/components/UI/SafetyApps/HomeApps';
 
 export default function Home() {
   return (
-    <main>
+    <main className="home">
       <HeroSection />
       <Featured />
+      <HomeApps />
       <OffersSection />
       <FinancilaFreedom />
       <FinancialFuture />

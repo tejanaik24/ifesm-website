@@ -1,378 +1,163 @@
-import { useEffect, useRef } from "react"
-// @ts-ignore — matter-js may not ship bundled type declarations
-import Matter from "matter-js"
+'use client';
 
-// Shown when the user hasn't added their own images.
-const DEFAULT_IMAGES = [
-    {
-        src: "https://imagedelivery.net/IEUjvl3YUlxY-MrTpOAWDQ/5f084e5a-2e3f-4239-be1a-5084a6dcef00/w=800",
-    },
-    {
-        src: "https://imagedelivery.net/IEUjvl3YUlxY-MrTpOAWDQ/3b42034b-897e-456d-cb00-1f2cf0aa4700/w=800",
-    },
-    {
-        src: "https://imagedelivery.net/IEUjvl3YUlxY-MrTpOAWDQ/c84f3e45-635f-4eaa-4e24-730098b55500/w=800",
-    },
-    {
-        src: "https://imagedelivery.net/IEUjvl3YUlxY-MrTpOAWDQ/9652cf81-4644-4471-1122-4e40ef6e2600/w=800",
-    },
-    {
-        src: "https://imagedelivery.net/IEUjvl3YUlxY-MrTpOAWDQ/1640f8fe-2cb1-4026-88e3-10dd0019f400/w=800",
-    },
-    {
-        src: "https://imagedelivery.net/IEUjvl3YUlxY-MrTpOAWDQ/20fd03c3-49d6-408c-3ac9-8c5a6ed2b500/w=800",
-    },
-    {
-        src: "https://imagedelivery.net/IEUjvl3YUlxY-MrTpOAWDQ/4b1ec233-9a09-4483-1adb-404a93094100/w=800",
-    },
-    {
-        src: "https://imagedelivery.net/IEUjvl3YUlxY-MrTpOAWDQ/8fd4d2a3-a363-4658-d6ee-84790bc8f300/w=800",
-    },
-    {
-        src: "https://imagedelivery.net/IEUjvl3YUlxY-MrTpOAWDQ/3ad8e2bd-dc38-49ba-d186-1a5ab1428d00/w=800",
-    },
-    {
-        src: "https://imagedelivery.net/IEUjvl3YUlxY-MrTpOAWDQ/93ba867c-59af-4b58-8021-c0c0fbce8300/w=800",
-    },
-    {
-        src: "https://imagedelivery.net/IEUjvl3YUlxY-MrTpOAWDQ/6c99279a-d77b-4fe0-a32a-a674adced100/w=800",
-    },
-    {
-        src: "https://imagedelivery.net/IEUjvl3YUlxY-MrTpOAWDQ/6ab26fe4-5016-4c65-01e8-b3a71ea08200/w=800",
-    },
-    {
-        src: "https://imagedelivery.net/IEUjvl3YUlxY-MrTpOAWDQ/9d2dbaa2-7b61-4bf9-4830-2c93e4706000/w=800",
-    },
-    {
-        src: "https://imagedelivery.net/IEUjvl3YUlxY-MrTpOAWDQ/4d1fe81d-5289-4e08-b381-03e4e9efed00/w=800",
-    },
-]
+import { useEffect, useRef } from 'react';
+import Matter from 'matter-js';
 
-/**
- * Physics
- * Drops a set of generated bodies (circles or squares) into a Matter.js world:
- * gravity, walls, click-drag with the mouse. Bodies are filled with the
- * uploaded images, cycled across the count (one image repeats for all).
- *
- * @framerSupportedLayoutWidth any-prefer-fixed
- * @framerSupportedLayoutHeight any-prefer-fixed
- */
+const { Bodies, Body, Composite, Engine, Sleeping } = Matter;
+const cell = 96;
+const columns = 6;
+const step = 1000 / 60;
 
-const M: any = Matter
+export default function Physics({ slots, width, onReady }: {
+  slots: number[];
+  width: number;
+  onReady: (width: number) => void;
+}) {
+  const ref = useRef<HTMLCanvasElement>(null);
 
-// Static boundary walls around the container (thick, just outside the edges).
-function makeWalls(
-    bounding: { width: number; height: number },
-    world: any,
-    opts: any
-) {
-    const { width: w, height: h } = bounding
-    const t = 200
-    const walls: any[] = []
-    if (opts.top)
-        walls.push(
-            M.Bodies.rectangle(w / 2, -t / 2, w + 2 * t, t, { isStatic: true })
-        )
-    if (opts.bottom)
-        walls.push(
-            M.Bodies.rectangle(w / 2, h + t / 2, w + 2 * t, t, {
-                isStatic: true,
-            })
-        )
-    if (opts.left)
-        walls.push(
-            M.Bodies.rectangle(-t / 2, h / 2, t, h + 2 * t, { isStatic: true })
-        )
-    if (opts.right)
-        walls.push(
-            M.Bodies.rectangle(w + t / 2, h / 2, t, h + 2 * t, {
-                isStatic: true,
-            })
-        )
-    M.Composite.add(world, walls)
-    return walls
+  useEffect(() => {
+    const canvas = ref.current;
+    const context = canvas?.getContext('2d');
+    if (!canvas || !context) return;
+
+    const atlas = new window.Image();
+    atlas.src = '/ifesm/logos/home-drop-atlas.webp';
+    const height = canvas.clientHeight;
+    const size = Math.min(75, Math.floor(width / 8.5));
+    const radius = size / 2;
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const engine = Engine.create({ enableSleeping: true });
+    const walls = { isStatic: true };
+    const bodies = slots.map((_, i) => Bodies.circle(
+      radius + ((i + .5) / slots.length) * (width - size),
+      -size,
+      radius,
+      { friction: .4, frictionAir: .02 },
+      12,
+    ));
+
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    Composite.add(engine.world, [
+      Bodies.rectangle(width / 2, height + 50, width + 200, 100, walls),
+      Bodies.rectangle(-50, height / 2, 100, height + 200, walls),
+      Bodies.rectangle(width + 50, height / 2, 100, height + 200, walls),
+    ]);
+
+    let decoded = false;
+    let disposed = false;
+    let visible = false;
+    let active = 0;
+    let elapsed = 0;
+    let last = 0;
+    let frame = 0;
+    let pointer: { x: number; y: number } | null = null;
+    const schedule = () => {
+      if (decoded && visible && !frame) frame = requestAnimationFrame(update);
+    };
+    const update = (now: number) => {
+      frame = 0;
+      const delay = last ? now - last : step;
+      if (delay < step - 1) {
+        schedule();
+        return;
+      }
+      last = now - Math.max(0, Math.min(delay - step, step - 1));
+      elapsed += step;
+
+      const due = Math.min(bodies.length, Math.floor(elapsed / 110) + 1);
+      while (active < due) Composite.add(engine.world, bodies[active++]);
+
+      if (pointer) {
+        for (let i = 0; i < active; i++) {
+          const body = bodies[i];
+          const x = body.position.x - pointer.x;
+          const y = body.position.y - pointer.y;
+          const distance = Math.hypot(x, y);
+          if (distance > .01 && distance < size * 1.5) {
+            const force = .0011 * body.mass * (1 - distance / (size * 1.5)) / distance;
+            Sleeping.set(body, false);
+            Body.applyForce(body, body.position, { x: x * force, y: y * force });
+          }
+        }
+        pointer = null;
+      }
+
+      Engine.update(engine, step);
+      context.setTransform(dpr, 0, 0, dpr, 0, 0);
+      context.clearRect(0, 0, width, height);
+
+      for (let i = 0; i < active; i++) {
+        const body = bodies[i];
+        if (body.speed > size) {
+          const scale = size / body.speed;
+          Body.setVelocity(body, { x: body.velocity.x * scale, y: body.velocity.y * scale });
+        }
+        const { x, y } = body.position;
+        const limitedX = Math.max(radius, Math.min(width - radius, x));
+        const limitedY = Math.max(-size * 2, Math.min(height - radius, y));
+        if (Math.abs(x - limitedX) > 2 || Math.abs(y - limitedY) > 2) {
+          Body.setPosition(body, { x: limitedX, y: limitedY });
+          Body.setVelocity(body, { x: 0, y: 0 });
+        }
+        const slot = slots[i];
+        context.setTransform(dpr, 0, 0, dpr, body.position.x * dpr, body.position.y * dpr);
+        context.rotate(body.angle);
+        context.drawImage(atlas, (slot % columns) * cell, Math.floor(slot / columns) * cell,
+          cell, cell, -radius, -radius, size, size);
+      }
+
+      if (active < bodies.length || bodies.some((body) => !body.isSleeping)) {
+        schedule();
+      } else {
+        last = 0;
+        canvas.dataset.physicsSettled = '';
+        canvas.dataset.visibleLogos = String(bodies.filter(({ position: { x, y } }) =>
+          x >= radius - 2 && x <= width - radius + 2 && y >= radius - 2 && y <= height - radius + 2,
+        ).length);
+      }
+    };
+
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (!visible) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+        last = 0;
+        pointer = null;
+      } else if (canvas.dataset.physicsSettled === undefined) {
+        schedule();
+      }
+    });
+    observer.observe(canvas);
+
+    const nudge = (event: PointerEvent) => {
+      if (event.pointerType !== 'mouse') return;
+      const bounds = canvas.getBoundingClientRect();
+      pointer = { x: event.clientX - bounds.left, y: event.clientY - bounds.top };
+      delete canvas.dataset.physicsSettled;
+      schedule();
+    };
+    canvas.addEventListener('pointermove', nudge, { passive: true });
+
+    void atlas.decode().then(() => {
+      if (disposed) return;
+      decoded = true;
+      onReady(width);
+      schedule();
+    }).catch(() => {
+      // The static logo grid stays visible if the atlas cannot load.
+    });
+
+    return () => {
+      disposed = true;
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      canvas.removeEventListener('pointermove', nudge);
+      Composite.clear(engine.world, false);
+      Engine.clear(engine);
+    };
+  }, [onReady, slots, width]);
+
+  return <canvas ref={ref} data-physics-canvas aria-hidden="true" />;
 }
-
-export default function Physics(props: any) {
-    props = { ...COMPONENT_DEFAULTS, ...props }
-    const {
-        images = DEFAULT_IMAGES,
-        count = 20,
-        size = 126,
-        shape = "square",
-        color = "#FFFFFF",
-        ringColor = "transparent",
-        friction = 1,
-        mouseEnable = true,
-        mouseStiffness = 0.991,
-        mouseAngularStiffness = 0,
-        gravX = 0,
-        gravY = 1,
-        wallOptions = { top: true, bottom: true, right: true, left: true },
-        // Nudges bodies away from the cursor on hover, no click needed.
-        hoverRepel = false,
-        hoverForce = 0.003,
-        // Ms between each body dropping in, so the pile visibly forms one
-        // logo at a time instead of everything landing in one instant.
-        dropStagger = 160,
-        style,
-    } = props
-
-    const n = Math.max(1, Math.min(40, Math.round(count)))
-    const containerRef = useRef<HTMLDivElement>(null)
-    const rafRef = useRef(0)
-
-    const depKey = JSON.stringify({
-        n,
-        size,
-        shape,
-        gravX,
-        gravY,
-        wallOptions,
-        friction,
-        mouseEnable,
-        mouseStiffness,
-        mouseAngularStiffness,
-    })
-
-    useEffect(() => {
-        const container = containerRef.current
-        if (!container) return
-
-        const engine = M.Engine.create({
-            enableSleeping: false,
-            gravity: { x: gravX, y: gravY },
-            positionIterations: 10,
-            velocityIterations: 8,
-        })
-
-        const bounding = container.getBoundingClientRect()
-        makeWalls(bounding, engine.world, wallOptions)
-
-        let mouseConstraint: any = null
-        const onLeave = () =>
-            mouseConstraint?.mouse?.mouseup(new Event("mouseup"))
-        if (mouseEnable) {
-            const mouse = M.Mouse.create(container)
-            mouseConstraint = M.MouseConstraint.create(engine, {
-                mouse,
-                constraint: {
-                    angularStiffness: mouseAngularStiffness,
-                    stiffness: mouseStiffness,
-                },
-            })
-            M.Composite.add(engine.world, mouseConstraint)
-            const el = mouseConstraint.mouse.element
-            el.removeEventListener(
-                "mousewheel",
-                mouseConstraint.mouse.mousewheel
-            )
-            el.removeEventListener(
-                "DOMMouseScroll",
-                mouseConstraint.mouse.mousewheel
-            )
-            container.addEventListener("mouseleave", onLeave)
-        }
-
-        // Build the generated bodies. Each starts just above the container
-        // (clipped by overflow:hidden, so invisible) at the column it will
-        // fall down — added to the world one at a time below, not all at
-        // once, so the pile visibly forms logo by logo.
-        const bodyOpts = {
-            friction: Math.max(1, Math.min(10, friction)) / 10,
-            frictionAir: 0.02,
-        }
-        const made: any[] = []
-        for (let i = 0; i < n; i++) {
-            const x = ((i + 0.5) / n) * bounding.width
-            const y = -size
-            const body =
-                shape === "square"
-                    ? M.Bodies.rectangle(x, y, size, size, bodyOpts)
-                    : M.Bodies.circle(x, y, size / 2, bodyOpts)
-            made.push(body)
-        }
-
-        const els = Array.from(
-            container.querySelectorAll<HTMLElement>("[data-physics-body]")
-        )
-
-        const revealed = new Array(n).fill(false)
-        let revealedCount = 0
-        const startTime = performance.now()
-
-        const hoverRadius = size * 1.5
-        const update = () => {
-            rafRef.current = requestAnimationFrame(update)
-
-            // Bring bodies into the world one at a time as time passes,
-            // instead of all at once, so the pile visibly forms logo by
-            // logo. Driven off the same clock as the render loop rather
-            // than separate timers, so it can't drift or race with it.
-            const dueCount = Math.min(
-                n,
-                Math.floor((performance.now() - startTime) / dropStagger) + 1
-            )
-            while (revealedCount < dueCount) {
-                M.Composite.add(engine.world, made[revealedCount])
-                revealed[revealedCount] = true
-                revealedCount++
-            }
-
-            if (hoverRepel && mouseConstraint) {
-                const mp = mouseConstraint.mouse.position
-                for (let i = 0; i < made.length; i++) {
-                    if (!revealed[i]) continue
-                    const body = made[i]
-                    const dx = body.position.x - mp.x
-                    const dy = body.position.y - mp.y
-                    const dist = Math.sqrt(dx * dx + dy * dy)
-                    if (dist > 0.01 && dist < hoverRadius) {
-                        const mag = hoverForce * body.mass * (1 - dist / hoverRadius)
-                        M.Body.applyForce(body, body.position, {
-                            x: (dx / dist) * mag,
-                            y: (dy / dist) * mag,
-                        })
-                    }
-                }
-            }
-
-            M.Engine.update(engine)
-
-            // Guard against the solver injecting a runaway impulse into a
-            // tightly packed pile (e.g. a fresh drop landing hard on it),
-            // which can otherwise tunnel a body clean through a wall.
-            const maxSpeed = size
-            const maxY = bounding.height + size * 4
-            const minY = -size * 3
-            for (let i = 0; i < made.length; i++) {
-                if (!revealed[i]) continue
-                const body = made[i]
-                const { x: vx, y: vy } = body.velocity
-                const speed = Math.sqrt(vx * vx + vy * vy)
-                if (speed > maxSpeed) {
-                    const s = maxSpeed / speed
-                    M.Body.setVelocity(body, { x: vx * s, y: vy * s })
-                }
-                // A body that ends up impossibly far past the floor or
-                // ceiling tunneled through it in one solver step; put it
-                // back on the floor.
-                if (body.position.y > maxY || body.position.y < minY) {
-                    M.Body.setPosition(body, {
-                        x: Math.min(
-                            Math.max(body.position.x, size / 2),
-                            bounding.width - size / 2
-                        ),
-                        y: bounding.height - size / 2,
-                    })
-                    M.Body.setVelocity(body, { x: 0, y: 0 })
-                }
-            }
-
-            for (let i = 0; i < made.length; i++) {
-                const el = els[i]
-                if (!el) continue
-                const { position, angle } = made[i]
-                el.style.visibility = "visible"
-                el.style.left = `${position.x}px`
-                el.style.top = `${position.y}px`
-                el.style.transform = `translate(-50%, -50%) rotate(${angle}rad)`
-            }
-        }
-        update()
-
-        return () => {
-            cancelAnimationFrame(rafRef.current)
-            if (mouseEnable)
-                container.removeEventListener("mouseleave", onLeave)
-            M.World.clear(engine.world, false)
-            M.Engine.clear(engine)
-        }
-    }, [depKey])
-
-    // Cycle the uploaded images across the bodies (one image repeats for all).
-    const imgFor = (i: number) => {
-        const imgs =
-            Array.isArray(images) && images.length > 0 ? images : DEFAULT_IMAGES
-        if (!imgs.length) return undefined
-        return imgs[i % imgs.length]
-    }
-
-    return (
-        <div
-            ref={containerRef}
-            style={{
-                ...style,
-                position: "relative",
-                height: "100%",
-                width: "100%",
-                overflow: "hidden",
-            }}
-            draggable={false}
-            onDragStart={(e) => e.preventDefault()}
-        >
-            {Array.from({ length: n }).map((_, i) => {
-                const img = imgFor(i)
-                return (
-                    <div
-                        key={i}
-                        data-physics-body=""
-                        style={{
-                            position: "absolute",
-                            visibility: "hidden",
-                            width: size,
-                            height: size,
-                            borderRadius: shape === "circle" ? "50%" : 0,
-                            overflow: "hidden",
-                            background: color,
-                            border: `2px solid ${ringColor}`,
-                            boxSizing: "border-box",
-                            padding: size * 0.16,
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: "center",
-                            cursor: "grab",
-                        }}
-                        draggable={false}
-                    >
-                        {img && (
-                            <img
-                                src={img.src}
-                                alt={img.alt ?? ""}
-                                draggable={false}
-                                style={{
-                                    width: "100%",
-                                    height: "100%",
-                                    objectFit: "contain",
-                                    pointerEvents: "none",
-                                }}
-                            />
-                        )}
-                    </div>
-                )
-            })}
-        </div>
-    )
-}
-
-const COMPONENT_DEFAULTS = {
-    images: DEFAULT_IMAGES,
-    count: 20,
-    size: 126,
-    shape: "square",
-    color: "#FFFFFF",
-    gravY: 1,
-    gravX: 0,
-    wallOptions: {
-        top: true,
-        bottom: true,
-        left: true,
-        right: true,
-    },
-    friction: 1,
-    mouseEnable: true,
-    mouseStiffness: 0.991,
-    mouseAngularStiffness: 0,
-}
-
-Physics.displayName = "Physics"

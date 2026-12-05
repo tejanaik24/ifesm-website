@@ -19,8 +19,8 @@ export const Header = styled.header`
   margin-bottom: 6.25rem;
 
   h1 {
-    font-size: 4.75rem;
-    font-weight: 400;
+    font-size: var(--display-size);
+    font-weight: 700;
   }
 
   p {
@@ -33,7 +33,7 @@ export const Header = styled.header`
 
   @media (max-width: 768px) {
     h1 {
-      font-size: 2.25rem;
+      font-size: var(--display-size);
     }
 
     p {
@@ -56,7 +56,7 @@ export const CardContainer = styled.div`
 
 export const Card = styled.div`
   height: 41.875rem;
-  border-radius: 0.75rem;
+  border-radius: .4rem;
   border: 1px solid var(--stroke, rgba(255, 255, 255, 0.04));
   background: #131313;
   transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;

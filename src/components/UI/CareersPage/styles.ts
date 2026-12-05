@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 import { styled } from 'styled-components';
 import { motion } from 'framer-motion';
 
@@ -40,10 +40,10 @@ export const Cards = styled.div`
 `;
 
 export const Card = styled(motion.div)`
-  border-radius: 1rem;
+  border-radius: .5rem;
   overflow: hidden;
-  background: rgba(0, 0, 0, 0.03);
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: var(--surface);
+  border: 1px solid var(--line);
   transition: all 0.3s ease;
 
   h3 {
@@ -93,7 +93,7 @@ export const CardIcon = styled.div<{ $color: string }>`
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 0.75rem;
+    border-radius: .4rem;
     background: ${props => props.$color}15;
   }
 `;
@@ -170,7 +170,7 @@ export const WhySection = styled.section`
     align-items: center;
     gap: 0.75rem;
     padding: 0.875rem 1.25rem;
-    background: rgba(0, 0, 0, 0.03);
+    background: var(--surface);
     border-radius: 8px;
     font-size: 0.9375rem;
     color: var(--link-color);
@@ -226,7 +226,7 @@ export const ProcessStep = styled(motion.div)`
     align-items: center;
     justify-content: center;
     background: var(--green);
-    color: var(--white);
+    color: #fff;
     border-radius: 50%;
     font-size: 0.8125rem;
     font-weight: 700;
@@ -253,7 +253,7 @@ export const CTASection = styled.section`
   text-align: center;
   padding: 4rem 2rem;
   background: linear-gradient(135deg, var(--emerald) 0%, #8b0f14 100%);
-  border-radius: 1.5rem;
+  border-radius: .5rem;
   margin-top: 3rem;
 
   h2 {
@@ -308,7 +308,7 @@ export const ImageCtn = styled.div`
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
-  border-radius: 1rem;
+  border-radius: .5rem;
   overflow: hidden;
 
   img {

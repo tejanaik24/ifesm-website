@@ -44,7 +44,7 @@ const FinancialFuture = () => {
         </Header>
         <CardContainer>
           {cardsInfo.map((info, i) => (
-            <Card key={i}>
+            <Card key={i} className="depth-photo">
               <TextCtn>
                 <MaskText phrases={new Array(info.title)} tag="h3" />
                 <MaskText phrases={new Array(info.details)} tag="p" />
@@ -60,7 +60,7 @@ const FinancialFuture = () => {
         </CardContainer>
         <Stats>
           {stats.map((stat, i) => (
-            <Stat key={i}>
+            <Stat key={i} className="depth-photo">
               <MaskText phrases={new Array(stat.number)} tag="h1" />
               <MaskText phrases={new Array(stat.subtitle)} tag="p" />
             </Stat>

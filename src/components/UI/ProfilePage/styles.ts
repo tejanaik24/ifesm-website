@@ -52,12 +52,12 @@ export const ImageCtn = styled.div`
   position: relative;
   width: 100%;
   aspect-ratio: 4 / 3;
-  border-radius: 1rem;
+  border-radius: .5rem;
   overflow: hidden;
   box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, 0.12);
 
   img {
-    border-radius: 1rem;
+    border-radius: .5rem;
     object-fit: cover;
   }
 `;
@@ -78,10 +78,10 @@ export const Pillar = styled.div`
   flex-direction: column;
   align-items: center;
   padding: 2.5rem 2rem;
-  border-radius: 1rem;
+  border-radius: .5rem;
   text-align: center;
-  background: rgba(0, 0, 0, 0.03);
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: var(--surface);
+  border: 1px solid var(--line);
 
   img {
     width: 2rem;
@@ -106,7 +106,7 @@ export const Pillar = styled.div`
 
 export const CareersBlock = styled.div`
   padding: 3.5rem 2rem;
-  border-radius: 1rem;
+  border-radius: .5rem;
   background: var(--emerald);
   color: var(--Background);
   text-align: center;

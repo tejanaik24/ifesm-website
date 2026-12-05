@@ -239,14 +239,14 @@ export const BurgerMenu = styled.div`
 export const Nav = styled.div`
   display: flex;
   align-items: center;
-  gap: clamp(1rem, 2.2vw, 2.4rem);
+  gap: clamp(.65rem, 1.25vw, 1.3rem);
   position: relative;
   flex-shrink: 0;
 
   a {
     color: var(--link-color);
-    font-size: 1rem;
-    font-weight: 400;
+    font-size: .94rem;
+    font-weight: 600;
   }
 
   @media (max-width: 768px) {
@@ -260,7 +260,7 @@ export const Nav = styled.div`
     z-index: 3;
     visibility: hidden;
     opacity: 0;
-    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transition: opacity .25s ease-out, visibility .25s;
     transition-delay: 0.5s;
 
     &.active {
@@ -273,7 +273,7 @@ export const Nav = styled.div`
 export const NavItem = styled.div`
   position: relative;
 
-  &:hover > div {
+  &:hover > div, &:focus-within > div {
     opacity: 1;
     visibility: visible;
     transform: translateY(0);
@@ -340,7 +340,7 @@ export const CallToActions = styled.div`
     align-items: flex-end;
     visibility: hidden;
     opacity: 0;
-    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transition: all 0.5s cubic-bezier(.18, .75, .32, 1);
     transition-delay: 0.5s;
 
     &.active {
@@ -397,13 +397,14 @@ export const Drawer = styled(motion.div)`
   top: 0;
   right: 0;
   bottom: 0;
-  width: 17.5rem;
-  background: var(--emerald);
+  width: min(20rem, 90vw);
+  overflow: auto;
+  background: #301c17;
   box-shadow: -0.5rem 0 2rem rgba(0, 0, 0, 0.25);
   z-index: 99;
   display: flex;
   flex-direction: column;
-  padding: 5.5rem 2rem 2rem;
+  padding: 5rem 1.4rem 1.5rem;
 `;
 
 export const DrawerContent = styled.div`
@@ -416,7 +417,9 @@ export const DrawerContent = styled.div`
 export const DrawerNav = styled.nav`
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: .25rem;
+  a { display: inline-flex; align-items: center; min-height: 44px; }
+  a:focus-visible { outline-color: #ffaf9c; }
 `;
 
 export const DrawerLinkTitle = styled.span`
@@ -426,7 +429,8 @@ export const DrawerLinkTitle = styled.span`
   cursor: pointer;
   
   &:hover {
-    color: var(--white);
+    color: #ffb49f;
+    text-decoration: underline;
   }
 `;
 
@@ -445,7 +449,6 @@ export const NifsHighlightContainer = styled(motion.div)`
   margin: 1.25rem auto 0.5rem;
   background: rgba(255, 255, 255, 0.85);
   border: 1px solid rgba(0, 0, 0, 0.08);
-  border-left: 4px solid #E31E24;
   border-radius: 0.85rem;
   padding: 0.85rem 1.5rem;
   position: relative;

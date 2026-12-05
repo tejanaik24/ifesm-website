@@ -1,12 +1,12 @@
 'use client';
-import { styled, keyframes } from 'styled-components';
+import { styled } from 'styled-components';
 
 export const Wrapper = styled.footer`
   padding: 4rem 0 3.5rem;
   background-color: var(--Background);
 `;
 
-export const Inner = styled.main`
+export const Inner = styled.div`
   width: 90%;
   max-width: 1440px;
   margin: 0 auto;
@@ -14,8 +14,8 @@ export const Inner = styled.main`
 
 export const FooterCardContainer = styled.div`
   position: relative;
-  background: #FAF8F5;
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: var(--surface);
+  border: 1px solid var(--line);
   border-radius: 1.75rem;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.9);
   overflow: hidden;
@@ -46,7 +46,7 @@ export const FooterHeroSection = styled.div`
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(to right, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.15) 50%, transparent 100%);
+    background: linear-gradient(90deg, #241713ed, #24171373), linear-gradient(0deg, #24171377, transparent);
     z-index: 2;
     pointer-events: none;
   }
@@ -65,7 +65,7 @@ export const FooterHeroSection = styled.div`
       gap: 0.5rem;
       background: rgba(37, 211, 102, 0.2);
       border: 1px solid rgba(37, 211, 102, 0.5);
-      color: #25D366;
+      color: #adf0cd;
       font-size: 0.78rem;
       font-weight: 800;
       padding: 0.35rem 0.85rem;
@@ -79,7 +79,7 @@ export const FooterHeroSection = styled.div`
         width: 7px;
         height: 7px;
         border-radius: 50%;
-        background-color: #25D366;
+        background-color: #adf0cd;
         box-shadow: 0 0 10px #25D366;
       }
     }
@@ -93,8 +93,8 @@ export const FooterHeroSection = styled.div`
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
 
       span.accent-gold {
-        color: #FFB800;
-        font-family: Georgia, serif;
+        color: #ffb5a2;
+        font-family: var(--font-accent), Georgia, serif;
         font-style: italic;
         font-weight: 400;
         text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
@@ -157,7 +157,7 @@ export const FooterHeroSection = styled.div`
 
       &:hover {
         background: rgba(10, 10, 10, 0.85);
-        color: #FFB800;
+        color: #ffb5a2;
       }
     }
   }
@@ -296,14 +296,17 @@ export const NavigationGrid = styled.div`
   }
 
   @media (max-width: 500px) {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.35rem .85rem;
   }
 `;
 
 export const NavCol = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 1.15rem;
+  gap: .75rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
 
   h3 {
     font-size: 0.95rem;
@@ -328,7 +331,7 @@ export const NavCol = styled.div`
       transition: color 0.2s ease;
 
       &:hover {
-        color: #E31E24;
+        color: var(--emerald);
       }
     }
   }
@@ -345,6 +348,7 @@ export const NavCol = styled.div`
     font-weight: 600;
     color: #333333;
     width: fit-content;
+    max-width: 100%;
 
     select {
       border: none;
@@ -353,7 +357,7 @@ export const NavCol = styled.div`
       font-weight: 600;
       color: #333333;
       cursor: pointer;
-      outline: none;
+      max-width: 100%;
     }
   }
 `;
@@ -402,10 +406,6 @@ export const FooterMiddleRow = styled.div`
   }
 `;
 
-const howl = keyframes`
-  0%, 100% { transform: rotate(-18deg) scale(1.25); }
-  50% { transform: rotate(16deg) scale(1.25); }
-`;
 
 export const VyzmaCredit = styled.a`
   display: inline-flex;
@@ -413,7 +413,7 @@ export const VyzmaCredit = styled.a`
   gap: 0.45rem;
   padding: 0.35rem 0.85rem;
   border-radius: 999px;
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  border: 1px solid var(--line);
   color: #666666;
   text-decoration: none;
   font-weight: 600;
@@ -429,13 +429,7 @@ export const VyzmaCredit = styled.a`
   }
 
   strong {
-    background: linear-gradient(90deg, #e31e24, #ff8a00, #e31e24);
-    background-size: 200% auto;
-    background-position: 0% center;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    transition: background-position 0.6s ease;
+    color: var(--emerald);
   }
 
   &:hover {
@@ -444,13 +438,6 @@ export const VyzmaCredit = styled.a`
     box-shadow: 0 8px 20px rgba(227, 30, 36, 0.2);
   }
 
-  &:hover strong {
-    background-position: -200% center;
-  }
-
-  &:hover .vyzma-emoji {
-    animation: ${howl} 0.55s ease-in-out infinite;
-  }
 `;
 
 export const FooterArtBanner = styled.div`

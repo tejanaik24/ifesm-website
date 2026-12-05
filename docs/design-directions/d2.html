@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fireline &middot; IFESM design preview</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&amp;family=Instrument+Serif:ital@1&amp;family=DM+Sans:wght@400;600;700&amp;display=swap">
+<style>
+:root{--bg:#1A1310;--panel:#2A1C16;--ink:#FFF0DA;--muted:#E0C0A8;--line:#886353;--accent:#FF7655;--signal:#FF9679;--on:#21140F;--focus:#FFB093;--edge:clamp(16px,5vw,84px);--display:'Barlow Condensed','Arial Narrow',sans-serif;--body:'DM Sans',sans-serif}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.5 var(--body)}
+a{color:inherit} img{display:block;width:100%;height:auto} button,input,select{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
+[hidden]{display:none!important}
+.wrap{width:min(100% - 2 * var(--edge),1380px);margin-inline:auto}
+header{border-bottom:1px solid var(--line)}
+.nav{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:inline-block;flex:none;padding:6px 9px;background:#f7eee2}
+.brand img{width:108px;height:auto}
+nav,.actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+nav a,.actions a,.button{display:inline-flex;min-height:46px;align-items:center;justify-content:center;text-decoration:none;line-height:1.2}
+nav a{padding-inline:9px;font-size:.91rem;font-weight:600}
+nav a:hover,.app:hover strong{text-decoration:underline;text-underline-offset:4px}
+.button{padding:11px 16px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700}
+.button.primary{background:var(--accent);border-color:var(--accent);color:var(--on)}
+.button:hover{box-shadow:inset 0 -3px currentColor}
+h1,h2,p,figure{margin:0}
+h1,h2{font-family:var(--display);line-height:.99}
+h2{font-size:clamp(2.25rem,5vw,4.6rem);letter-spacing:-.04em}
+.kicker,.caption,.proof,.ui-label{font-size:.78rem;font-weight:700;letter-spacing:.045em}
+.kicker{margin-top:12px;color:var(--signal);font-size:.86rem;letter-spacing:0}
+.caption{padding:10px 12px;color:var(--muted)}
+.actions{margin-top:25px}
+.proof{min-height:58px;display:flex;align-items:center;flex-wrap:wrap;gap:6px 24px;padding-block:13px;color:var(--muted);border-bottom:1px solid var(--line)}
+.apps{padding-block:clamp(38px,6vw,86px)}
+.apps h2{margin-bottom:20px}
+.app{display:grid;gap:5px;text-decoration:none;min-height:68px;padding:14px;line-height:1.25}
+.app strong{display:block;font-size:1.22rem}
+.app span{color:var(--muted);font-size:.89rem}
+.app small,.credit{font-size:.8rem;font-weight:700;color:var(--signal)}
+.lead{background:var(--panel);border-top:1px solid var(--line);padding-block:clamp(34px,6vw,75px)}
+.lead-inner{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(22px,5vw,75px)}
+.lead p{margin-top:12px;color:var(--muted)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:grid;gap:6px;font-size:.9rem;font-weight:700;min-width:0}
+label:last-child{grid-column:1/-1}
+input,select{width:100%;min-height:46px;padding:9px 10px;border:1px solid var(--line);border-radius:0;background:var(--bg);color:var(--ink)}
+form .button{margin-top:15px}
+form #selected-app{margin-top:8px;font-size:.9rem}
+#handoff{font-weight:700}
+#handoff a{display:inline-flex;align-items:center;min-height:44px}
+footer{border-top:1px solid var(--line);padding-block:16px;color:var(--muted);font-size:.83rem}
+footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding-inline:8px}
+@media(max-width:760px){.lead-inner{grid-template-columns:1fr}.nav{min-height:65px}nav{gap:2px}nav a{padding-inline:6px}.nav-apps{display:none}}
+@media(max-width:360px){.brand img{width:88px}.actions{gap:7px}.button{padding-inline:11px}.fields{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.hazard,.stage-art img,.stage-card{transition:none!important}}
+
+.hero{display:grid;background:#251612;min-height:clamp(525px,48vw,660px);position:relative;isolation:isolate}
+.hero>img{transition:opacity .24s;position:absolute;inset:0;height:100%;object-fit:cover;object-position:64% 50%;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#1a1310 0%,rgba(26,19,16,.97) 27%,rgba(26,19,16,.18) 100%)}
+.hero .after-scene{opacity:0}.hero:has(details[open]) .after-scene{opacity:1}
+@media(prefers-reduced-motion:reduce){.hero>img{transition:none}}
+.fire-copy{padding-block:clamp(35px,7vw,92px);align-self:end}
+h1{font-size:clamp(3.8rem,9.9vw,10rem);line-height:.81;text-transform:uppercase}
+h1 em{display:block;color:#FFD1AA;font:italic .58em/.95 'Instrument Serif',Georgia,serif;text-transform:none;margin-top:8px}
+.fire-note{margin-top:20px;width:min(100%,420px);background:var(--bg);border-left:3px solid var(--accent);padding-inline:12px}
+summary{cursor:pointer;min-height:46px;padding-block:10px;font-weight:700}
+details p{padding-bottom:12px;color:var(--muted)}
+.app-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:0 30px}
+.app{border-top:1px solid var(--line)}
+.app:first-child{grid-row:span 3;align-content:end;background:var(--panel);border-top:3px solid var(--accent);padding:24px}
+.app:first-child strong{font:700 clamp(2.4rem,6vw,5.6rem)/.9 var(--display)}
+@media(max-width:760px){.hero{min-height:0}.hero::after{background:linear-gradient(0deg,#1a1310 4%,rgba(26,19,16,.92) 53%,rgba(26,19,16,.24))}.hero>img{object-position:70% center}.fire-copy{padding-top:115px}.app-grid{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="nav wrap">
+    <a class="brand" href="#hero-title"><img src="../../public/ifesm/ifesm-logo.png" alt="IFESM" width="108"></a>
+    <nav aria-label="Main navigation">
+      <a class="nav-apps" href="#apps">Our Safety Apps</a>
+      <a href="https://wa.me/919989315222">WhatsApp</a>
+      <a href="tel:+919989315222">Call</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+<section class="hero" aria-labelledby="hero-title">
+  <img src="../../public/ifesm/fire-fighting-510x258.jpg" alt="" width="510" height="258" fetchpriority="high">
+  <img class="after-scene" src="../../public/ifesm/dsc03614-510x289.jpg" alt="" width="510" height="289" loading="lazy">
+  <div class="fire-copy wrap"><h1 id="hero-title">Fire readiness <em>starts on the floor.</em></h1><p class="kicker">Industrial fire &amp; safety &middot; Visakhapatnam</p>
+  <div class="actions">
+    <a class="button primary" href="#enquiry" data-intent="Get a quote">Get a quote</a>
+    <a class="button" href="#enquiry" data-intent="Free site safety check">Free site safety check</a>
+    <a class="button" href="#enquiry" data-intent="Book a demo">Book a demo</a>
+  </div>
+  <details class="fire-note"><summary>What a fire-readiness check covers</summary><p>Discuss fire protection, evacuation drills and how your site prepares people to respond.</p></details></div>
+</section>
+
+  <div class="proof wrap"><span>Est. 2001</span><span>ISO 9001:2015</span><span>MSME</span><span>55+ MNC &amp; government clients</span></div>
+  <section id="apps" class="apps wrap" aria-labelledby="apps-title">
+    <h2 id="apps-title">Our Safety Apps</h2>
+    <div class="app-grid">
+      <a class="app" href="#enquiry" data-intent="Book a demo" data-app="AURA"><strong>AURA</strong><span>AI CCTV for unsafe acts, conditions and near misses</span><small>In partnership with SAFVR</small></a>
+      <a class="app" href="#enquiry" data-intent="Book a demo" data-app="NITA"><strong>NITA</strong><span>Training &amp; certificate records</span></a>
+      <a class="app" href="#enquiry" data-intent="Book a demo" data-app="MyNIFS"><strong>MyNIFS</strong><span>HR, attendance &amp; payroll</span></a>
+      <a class="app" href="#enquiry" data-intent="Book a demo" data-app="Vachas"><strong>Vachas</strong><span>AI WhatsApp enquiry assistant</span></a>
+    </div>
+  </section>
+  <section id="enquiry" class="lead" aria-labelledby="enquiry-title">
+    <div class="wrap lead-inner">
+      <div><h2 id="enquiry-title">Talk to IFESM.</h2><p>Tell us what your site needs. This preview prepares a WhatsApp draft for you to review.</p></div>
+      <form id="lead-form">
+        <div class="fields">
+          <label>Your name <input id="person" required maxlength="80" autocomplete="name"></label>
+          <label>Company or plant <input id="company" required maxlength="120" autocomplete="organization"></label>
+          <label>How can we help?
+            <select id="intent"><option>Get a quote</option><option>Free site safety check</option><option>Book a demo</option></select>
+          </label>
+        </div>
+        <p id="selected-app" hidden></p>
+        <button class="button primary" type="submit">Prepare WhatsApp draft</button>
+        <noscript><p><a href="https://wa.me/919989315222">Open WhatsApp to contact IFESM</a></p></noscript>
+        <p id="handoff" hidden><a id="whatsapp-draft" href="https://wa.me/919989315222">Review draft in WhatsApp</a></p>
+      </form>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><span>IFESM &middot; Industrial Fire Engineering &amp; Safety Management</span><span><a href="https://wa.me/919989315222">WhatsApp</a><a href="tel:+919989315222">Call +91 99893 15222</a></span></div></footer>
+<script>
+const form = document.querySelector('#lead-form');
+const intent = document.querySelector('#intent');
+const handoff = document.querySelector('#handoff');
+const draft = document.querySelector('#whatsapp-draft');
+const selectedApp = document.querySelector('#selected-app');
+let app = '';
+document.querySelectorAll('[data-intent]').forEach(link => link.addEventListener('click', () => {
+  intent.value = link.dataset.intent;
+  app = link.dataset.app || '';
+  selectedApp.textContent = app ? 'Selected app: ' + app : '';
+  selectedApp.hidden = !app;
+  handoff.hidden = true;
+}));
+form.addEventListener('input', () => { handoff.hidden = true; });
+intent.addEventListener('change', () => {
+  app = '';
+  selectedApp.hidden = true;
+});
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const person = document.querySelector('#person');
+  const company = document.querySelector('#company');
+  for (const field of [person, company]) {
+    field.value = field.value.trim();
+    if (!field.reportValidity()) return;
+  }
+  const topic = app ? intent.value + ' for ' + app : intent.value;
+  const message = 'Hi IFESM, I am ' + person.value + ' from ' + company.value + '. I would like to enquire about: ' + topic + '.';
+  draft.href = 'https://wa.me/919989315222?text=' + encodeURIComponent(message);
+  handoff.hidden = false;
+  draft.focus();
+});
+
+</script>
+</body>
+</html>

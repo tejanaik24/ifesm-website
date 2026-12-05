@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plant Desk &middot; IFESM design preview</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=DM+Sans:wght@400;600;700&amp;display=swap">
+<style>
+:root{--bg:#F1F1E5;--panel:#E2E9DB;--ink:#182D26;--muted:#41554D;--line:#7E9288;--accent:#235E49;--signal:#205841;--on:#F5F6E9;--focus:#205841;--edge:clamp(16px,4.7vw,72px);--display:'Space Grotesk',sans-serif;--body:'DM Sans',sans-serif}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.5 var(--body)}
+a{color:inherit} img{display:block;width:100%;height:auto} button,input,select{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
+[hidden]{display:none!important}
+.wrap{width:min(100% - 2 * var(--edge),1380px);margin-inline:auto}
+header{border-bottom:1px solid var(--line)}
+.nav{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:inline-block;flex:none;padding:6px 9px;background:#f7eee2}
+.brand img{width:108px;height:auto}
+nav,.actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+nav a,.actions a,.button{display:inline-flex;min-height:46px;align-items:center;justify-content:center;text-decoration:none;line-height:1.2}
+nav a{padding-inline:9px;font-size:.91rem;font-weight:600}
+nav a:hover,.app:hover strong{text-decoration:underline;text-underline-offset:4px}
+.button{padding:11px 16px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700}
+.button.primary{background:var(--accent);border-color:var(--accent);color:var(--on)}
+.button:hover{box-shadow:inset 0 -3px currentColor}
+h1,h2,p,figure{margin:0}
+h1,h2{font-family:var(--display);line-height:.99}
+h2{font-size:clamp(2.25rem,5vw,4.6rem);letter-spacing:-.04em}
+.kicker,.caption,.proof,.ui-label{font-size:.78rem;font-weight:700;letter-spacing:.045em}
+.kicker{margin-top:12px;color:var(--signal);font-size:.86rem;letter-spacing:0}
+.caption{padding:10px 12px;color:var(--muted)}
+.actions{margin-top:25px}
+.proof{min-height:58px;display:flex;align-items:center;flex-wrap:wrap;gap:6px 24px;padding-block:13px;color:var(--muted);border-bottom:1px solid var(--line)}
+.apps{padding-block:clamp(38px,6vw,86px)}
+.apps h2{margin-bottom:20px}
+.app{display:grid;gap:5px;text-decoration:none;min-height:68px;padding:14px;line-height:1.25}
+.app strong{display:block;font-size:1.22rem}
+.app span{color:var(--muted);font-size:.89rem}
+.app small,.credit{font-size:.8rem;font-weight:700;color:var(--signal)}
+.lead{background:var(--panel);border-top:1px solid var(--line);padding-block:clamp(34px,6vw,75px)}
+.lead-inner{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(22px,5vw,75px)}
+.lead p{margin-top:12px;color:var(--muted)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:grid;gap:6px;font-size:.9rem;font-weight:700;min-width:0}
+label:last-child{grid-column:1/-1}
+input,select{width:100%;min-height:46px;padding:9px 10px;border:1px solid var(--line);border-radius:0;background:var(--bg);color:var(--ink)}
+form .button{margin-top:15px}
+form #selected-app{margin-top:8px;font-size:.9rem}
+#handoff{font-weight:700}
+#handoff a{display:inline-flex;align-items:center;min-height:44px}
+footer{border-top:1px solid var(--line);padding-block:16px;color:var(--muted);font-size:.83rem}
+footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding-inline:8px}
+@media(max-width:760px){.lead-inner{grid-template-columns:1fr}.nav{min-height:65px}nav{gap:2px}nav a{padding-inline:6px}.nav-apps{display:none}}
+@media(max-width:360px){.brand img{width:88px}.actions{gap:7px}.button{padding-inline:11px}.fields{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.hazard,.stage-art img,.stage-card{transition:none!important}}
+
+.hero{padding-block:clamp(30px,5vw,72px)}
+.product-intro{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+h1{font-size:clamp(2.85rem,6.15vw,7.3rem);letter-spacing:-.05em}
+.product-intro .actions{margin-top:0}
+.desk{display:grid;grid-template-columns:minmax(150px,.35fr) 1fr minmax(165px,.43fr);border:1px solid var(--line);background:var(--panel)}
+.desk-menu{padding:14px;border-right:1px solid var(--line);display:grid;align-content:start;gap:7px}.desk-menu .button{justify-content:flex-start}
+.desk-menu .button[aria-pressed=true]{background:var(--accent);color:var(--on)}
+.desk-view{padding:clamp(15px,3vw,38px)}.desk-view strong{display:block;font:600 clamp(1.7rem,3.4vw,3.4rem)/1 var(--display);letter-spacing:-.04em;margin:7px 0}
+.desk-view p{color:var(--muted);max-width:43ch}
+.desk-photo{border-left:1px solid var(--line);align-self:stretch;display:grid;grid-template-rows:1fr auto}
+.desk-photo img{height:100%;min-height:120px;object-fit:cover}
+.app-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.app{border:1px solid var(--line);border-radius:5px}.app:first-child{background:var(--panel)}
+@media(max-width:760px){.desk{grid-template-columns:1fr}.desk-menu{grid-template-columns:repeat(3,minmax(0,1fr));border-right:0;border-bottom:1px solid var(--line);padding:8px}.desk-menu .button{justify-content:center;text-align:center;padding-inline:4px}.desk-photo{border-left:0;border-top:1px solid var(--line)}.desk-photo img{height:auto;aspect-ratio:2.2;object-position:center 23%}.app-grid{grid-template-columns:1fr 1fr}}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="nav wrap">
+    <a class="brand" href="#hero-title"><img src="../../public/ifesm/ifesm-logo.png" alt="IFESM" width="108"></a>
+    <nav aria-label="Main navigation">
+      <a class="nav-apps" href="#apps">Our Safety Apps</a>
+      <a href="https://wa.me/919989315222">WhatsApp</a>
+      <a href="tel:+919989315222">Call</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+<section class="hero wrap" aria-labelledby="hero-title">
+  <div class="product-intro"><div><h1 id="hero-title">Run a safer plant.</h1><p class="kicker">Industrial fire &amp; safety &middot; Visakhapatnam</p></div><div class="actions">
+    <a class="button primary" href="#enquiry" data-intent="Get a quote">Get a quote</a>
+    <a class="button" href="#enquiry" data-intent="Free site safety check">Free site safety check</a>
+    <a class="button" href="#enquiry" data-intent="Book a demo">Book a demo</a>
+  </div></div>
+  <div class="desk">
+    <div class="desk-menu" role="group" aria-label="AURA workflow">
+      <button class="button" type="button" data-work="0" aria-pressed="true">Detect</button>
+      <button class="button" type="button" data-work="1" aria-pressed="false">Respond</button>
+      <button class="button" type="button" data-work="2" aria-pressed="false">Train</button>
+    </div>
+    <div class="desk-view" aria-live="polite">
+      <span class="ui-label">AURA &middot; WORKFLOW PREVIEW</span>
+      <strong id="desk-title">Spot an unsafe condition</strong>
+      <p id="desk-copy">AI CCTV detects unsafe acts, unsafe conditions and near misses live.</p>
+      <p class="credit">In partnership with SAFVR</p>
+    </div>
+    <figure class="desk-photo"><img src="../../public/ifesm/img20220907161242-510x383.jpg" alt="Two people holding a document during a presentation" width="510" height="383" fetchpriority="high"><figcaption class="caption">From the IFESM gallery</figcaption></figure>
+  </div>
+</section>
+
+  <div class="proof wrap"><span>Est. 2001</span><span>ISO 9001:2015</span><span>MSME</span><span>55+ MNC &amp; government clients</span></div>
+  <section id="apps" class="apps wrap" aria-labelledby="apps-title">
+    <h2 id="apps-title">Our Safety Apps</h2>
+    <div class="app-grid">
+      <a class="app" href="#enquiry" data-intent="Book a demo" data-app="AURA"><strong>AURA</strong><span>AI CCTV for unsafe acts, conditions and near misses</span><small>In partnership with SAFVR</small></a>
+      <a class="app" href="#enquiry" data-intent="Book a demo" data-app="NITA"><strong>NITA</strong><span>Training &amp; certificate records</span></a>
+      <a class="app" href="#enquiry" data-intent="Book a demo" data-app="MyNIFS"><strong>MyNIFS</strong><span>HR, attendance &amp; payroll</span></a>
+      <a class="app" href="#enquiry" data-intent="Book a demo" data-app="Vachas"><strong>Vachas</strong><span>AI WhatsApp enquiry assistant</span></a>
+    </div>
+  </section>
+  <section id="enquiry" class="lead" aria-labelledby="enquiry-title">
+    <div class="wrap lead-inner">
+      <div><h2 id="enquiry-title">Talk to IFESM.</h2><p>Tell us what your site needs. This preview prepares a WhatsApp draft for you to review.</p></div>
+      <form id="lead-form">
+        <div class="fields">
+          <label>Your name <input id="person" required maxlength="80" autocomplete="name"></label>
+          <label>Company or plant <input id="company" required maxlength="120" autocomplete="organization"></label>
+          <label>How can we help?
+            <select id="intent"><option>Get a quote</option><option>Free site safety check</option><option>Book a demo</option></select>
+          </label>
+        </div>
+        <p id="selected-app" hidden></p>
+        <button class="button primary" type="submit">Prepare WhatsApp draft</button>
+        <noscript><p><a href="https://wa.me/919989315222">Open WhatsApp to contact IFESM</a></p></noscript>
+        <p id="handoff" hidden><a id="whatsapp-draft" href="https://wa.me/919989315222">Review draft in WhatsApp</a></p>
+      </form>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><span>IFESM &middot; Industrial Fire Engineering &amp; Safety Management</span><span><a href="https://wa.me/919989315222">WhatsApp</a><a href="tel:+919989315222">Call +91 99893 15222</a></span></div></footer>
+<script>
+const form = document.querySelector('#lead-form');
+const intent = document.querySelector('#intent');
+const handoff = document.querySelector('#handoff');
+const draft = document.querySelector('#whatsapp-draft');
+const selectedApp = document.querySelector('#selected-app');
+let app = '';
+document.querySelectorAll('[data-intent]').forEach(link => link.addEventListener('click', () => {
+  intent.value = link.dataset.intent;
+  app = link.dataset.app || '';
+  selectedApp.textContent = app ? 'Selected app: ' + app : '';
+  selectedApp.hidden = !app;
+  handoff.hidden = true;
+}));
+form.addEventListener('input', () => { handoff.hidden = true; });
+intent.addEventListener('change', () => {
+  app = '';
+  selectedApp.hidden = true;
+});
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const person = document.querySelector('#person');
+  const company = document.querySelector('#company');
+  for (const field of [person, company]) {
+    field.value = field.value.trim();
+    if (!field.reportValidity()) return;
+  }
+  const topic = app ? intent.value + ' for ' + app : intent.value;
+  const message = 'Hi IFESM, I am ' + person.value + ' from ' + company.value + '. I would like to enquire about: ' + topic + '.';
+  draft.href = 'https://wa.me/919989315222?text=' + encodeURIComponent(message);
+  handoff.hidden = false;
+  draft.focus();
+});
+
+const workflow = [
+  ['Spot an unsafe condition', 'AI CCTV detects unsafe acts, unsafe conditions and near misses live.'],
+  ['Move the incident into follow-up', 'AURA automates the incident workflow.'],
+  ['Reinforce a safer practice', 'AURA supports micro-training for teams.']
+];
+const workButtons = document.querySelectorAll('[data-work]');
+workButtons.forEach(button => button.addEventListener('click', () => {
+  const [title, copy] = workflow[Number(button.dataset.work)];
+  document.querySelector('#desk-title').textContent = title;
+  document.querySelector('#desk-copy').textContent = copy;
+  workButtons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+}));
+
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@ import { styled } from 'styled-components';
 
 export const Wrapper = styled.section`
   position: relative;
-  margin-top: 11.25rem;
+  margin-top: var(--section-space);
 
   @media (max-width: 768px) {
     margin-top: 6.25rem;
@@ -32,8 +32,8 @@ export const Header = styled.header`
   text-align: center;
 
   h1 {
-    font-size: 4.75rem;
-    font-weight: 400;
+    font-size: var(--display-size);
+    font-weight: 700;
   }
 
   p {
@@ -48,7 +48,7 @@ export const Header = styled.header`
     margin-bottom: 3.5rem;
 
     h1 {
-      font-size: 2.25rem;
+      font-size: var(--display-size);
     }
 
     p {
@@ -78,9 +78,9 @@ export const Pillar = styled.div`
   flex-direction: column;
   gap: 1rem;
   padding: 2.25rem 2rem;
-  border-radius: 0.75rem;
+  border-radius: .4rem;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(0, 0, 0, 0.02);
+  background: var(--surface);
 
   p {
     color: var(--link-color);

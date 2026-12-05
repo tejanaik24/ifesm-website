@@ -37,6 +37,7 @@ const footerNav = [
     links: [
       { label: 'Company Profile', url: '/profile', external: false },
       { label: 'Training Gallery', url: '/gallery', external: false },
+      { label: 'Apps', url: '/apps', external: false },
       { label: 'Our Clients', url: '/clients', external: false },
       { label: 'Careers', url: '/careers', external: false },
       { label: 'Find My Job', url: '/find-a-job', external: false },
@@ -163,7 +164,7 @@ const Footer = () => {
                     </a>
                   </li>
                   <li>
-                    <a href="mailto:projects@nifsindia.com" style={{ color: '#E31E24', fontWeight: 600 }}>
+                    <a href="mailto:projects@nifsindia.com" style={{ color: 'var(--emerald)', fontWeight: 600 }}>
                       projects@nifsindia.com
                     </a>
                   </li>
@@ -171,7 +172,7 @@ const Footer = () => {
 
                 <div className="lang-select-box" style={{ marginTop: '0.5rem' }}>
                   <span>🌐</span>
-                  <select defaultValue="en-IN">
+                  <select aria-label="Language" defaultValue="en-IN">
                     <option value="en-IN">English (India)</option>
                     <option value="en-US">English (Global)</option>
                   </select>
